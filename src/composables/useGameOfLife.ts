@@ -48,6 +48,13 @@ export function useGameOfLife (elements: GameOfLifeElements, options: GameOfLife
     const population = ref(0);
     const generation = ref(0);
 
+    /**
+     * Whether generations are advancing. Both boards run for as long as the page is open, so each one has a
+     * pause control (WCAG 2.2 SC 2.2.2), and a reader who has asked for reduced motion starts with the board
+     * paused rather than never being able to see it run.
+     */
+    const running = ref(false);
+
     const grid = shallowRef<SelfAwareGrid | null>(null);
 
     /** For each cell, the indices of its eight neighbours. Rebuilt whenever the grid reflows. */
@@ -61,7 +68,6 @@ export function useGameOfLife (elements: GameOfLifeElements, options: GameOfLife
 
     let onScreen = true;
     let quietGenerations = 0;
-    let reducedMotion = false;
 
     /**
      * Builds the neighbour table using SelfAwareGrid itself.
@@ -295,8 +301,27 @@ export function useGameOfLife (elements: GameOfLifeElements, options: GameOfLife
         });
     }
 
+    /** Starts the generation loop. Safe to call while already running. */
+    function play (): void {
+        if (timer !== undefined) return;
+        timer = setInterval(tick, STEP_MS);
+        running.value = true;
+    }
+
+    /** Stops the generation loop where it is; the board keeps its current cells. */
+    function pause (): void {
+        clearInterval(timer);
+        timer = undefined;
+        running.value = false;
+    }
+
+    function toggle (): void {
+        if (running.value) pause();
+        else play();
+    }
+
     onMounted(() => {
-        reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         resize();
 
         resizeObserver = new ResizeObserver(() => resize());
@@ -308,16 +333,16 @@ export function useGameOfLife (elements: GameOfLifeElements, options: GameOfLife
         });
         if (container.value) visibilityObserver.observe(container.value);
 
-        if (!reducedMotion) timer = setInterval(tick, STEP_MS);
+        if (!reducedMotion) play();
     });
 
     onBeforeUnmount(() => {
-        clearInterval(timer);
+        pause();
         resizeObserver?.disconnect();
         visibilityObserver?.disconnect();
         grid.value?.destroy();
         grid.value = null;
     });
 
-    return { cellCount, columnCount, rowCount, population, generation, reseed };
+    return { cellCount, columnCount, rowCount, population, generation, running, play, pause, toggle, reseed };
 }
