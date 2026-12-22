@@ -72,7 +72,8 @@ connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'
 ## 5. CI and deployment
 
 1. Every workflow declares top-level `permissions:` with the least it needs: `contents: read` for Build;
-   `contents: write` (and `pull-requests: write` for previews) only where a job publishes to `gh-pages`.
+   `contents: write` (and `pull-requests: write` for previews) only where a job publishes to `gh-pages` or, in
+   Dependabot auto-merge, merges a pull request.
 2. `actions/checkout` runs with `persist-credentials: false`, so the write token is never on disk while
    dependencies are installed and built. The deploy actions receive the token through their own `token` input.
 3. Third-party actions are pinned to a full commit SHA with the version in a comment; first-party `actions/*` may
@@ -81,14 +82,21 @@ connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'
    never gets a write token. Untrusted event text is never interpolated into `run:`.
 5. Previews share the production origin. Only people with write access can open a same-repository PR, so that is
    accepted; anyone given write access can publish script to `jaidendechon.github.io` through a preview.
-6. **GitHub settings (owner turns these on):** a ruleset on `main` requiring a pull request and the Build check,
-   blocking force-pushes and deletion; a ruleset on `gh-pages` blocking deletion and force-pushes by anyone but
+6. **GitHub settings (owner turns these on):** a ruleset on `main` requiring a pull request and the `build` and
+   `preview` checks, blocking force-pushes and deletion; "Allow auto-merge" in Settings > General; a ruleset on `gh-pages` blocking deletion and force-pushes by anyone but
    the Actions bot; secret scanning with push protection; Dependabot alerts and security updates; private
    vulnerability reporting; "Enforce HTTPS" on in Pages settings.
+7. Dependabot auto-merge (`.github/workflows/dependabot-auto-merge.yml`) runs on `pull_request`, only for pull
+   requests opened by Dependabot, and never checks out their code. It turns on GitHub's auto-merge for minor and
+   patch updates (majors only if its `AUTOMERGE_MAJOR` switch is `'true'`), so they merge once the required checks
+   in item 6 pass. A merge made with `GITHUB_TOKEN` does not start the Deploy workflow, so the workflow uses the
+   Dependabot secret `DEPENDABOT_AUTOMERGE_TOKEN` when the owner has set one (see section 6).
 
 ## 6. Secrets
 
-The site needs none. `.env*` files are ignored, and any `VITE_*` variable ends up in public JavaScript, so nothing
+The site needs none. The only optional secret is the Dependabot secret `DEPENDABOT_AUTOMERGE_TOKEN` (a
+fine-grained token for this repository with Contents and Pull requests read/write), which lets auto-merged updates
+deploy; it is stored as a Dependabot secret, never committed. `.env*` files are ignored, and any `VITE_*` variable ends up in public JavaScript, so nothing
 secret may ever be put in one.
 
 ## Severity mapping for audits

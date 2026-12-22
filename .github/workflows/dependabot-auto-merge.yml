@@ -1,0 +1,40 @@
+name: Dependabot auto-merge
+
+# Turns on GitHub's auto-merge for Dependabot's pull requests, so each one merges itself once every check that the
+# `main` ruleset requires has passed. Nothing from the pull request is checked out or run here.
+#
+# GitHub settings this depends on (owner turns these on; see docs/security/security-standard.md, section 5):
+# - "Allow auto-merge" in Settings > General.
+# - A ruleset on `main` that requires the `build` and `preview` checks. Auto-merge only waits for required checks,
+#   so without them it would merge a pull request straight away.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'JaidenDeChon/SelfAwareGrid-Demo'
+    runs-on: ubuntu-latest
+    env:
+      # Set to 'true' to let major version updates merge themselves too. They are left for a person to review by
+      # default, because a major is the update most likely to change how the site behaves.
+      AUTOMERGE_MAJOR: 'false'
+    steps:
+      - name: Read the update's metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      - name: Turn on auto-merge
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major' || env.AUTOMERGE_MAJOR == 'true'
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          # A merge made with GITHUB_TOKEN does not start other workflows, so the Deploy workflow (push to `main`)
+          # would not run after it. When the Dependabot secret DEPENDABOT_AUTOMERGE_TOKEN is set (a fine-grained
+          # token for this repository with Contents and Pull requests read/write), it is used instead and the
+          # merge deploys the site as usual.
+          GH_TOKEN: ${{ secrets.DEPENDABOT_AUTOMERGE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: gh pr merge --auto --merge "$PR_URL"
