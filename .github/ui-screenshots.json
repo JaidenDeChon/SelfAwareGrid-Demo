@@ -10,7 +10,7 @@
     { "name": "dark", "color_scheme": "dark", "local_storage": { "sag-demo-theme": "dark" } },
     { "name": "light", "color_scheme": "light", "local_storage": { "sag-demo-theme": "light" } }
   ],
-  "mask": [".life-grid"],
+  "mask": [".life-grid", "#life .tabular-nums"],
   "wait_ms": 1000,
   "routes": [
     { "name": "Hero", "path": "/", "selector": "#top" },
