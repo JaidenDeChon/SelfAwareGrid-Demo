@@ -1,0 +1,23 @@
+{
+  "before_url": "https://jaidendechon.github.io/SelfAwareGrid-Demo",
+  "after_url": "https://jaidendechon.github.io/SelfAwareGrid-Demo/pr-preview/pr-{pr}",
+  "wait_for": ["preview"],
+  "viewports": [
+    { "name": "desktop", "width": 1280, "height": 800 },
+    { "name": "phone", "width": 390, "height": 844, "mobile": true }
+  ],
+  "themes": [
+    { "name": "dark", "color_scheme": "dark", "local_storage": { "sag-demo-theme": "dark" } },
+    { "name": "light", "color_scheme": "light", "local_storage": { "sag-demo-theme": "light" } }
+  ],
+  "mask": [".life-grid"],
+  "wait_ms": 1000,
+  "routes": [
+    { "name": "Hero", "path": "/", "selector": "#top" },
+    { "name": "Examples", "path": "/", "selector": "#examples" },
+    { "name": "Navigation demo", "path": "/", "selector": "#navigation" },
+    { "name": "Styling demo", "path": "/", "selector": "#styling" },
+    { "name": "Game of Life demo", "path": "/", "selector": "#life" },
+    { "name": "Docs", "path": "/", "selector": "#docs" }
+  ]
+}
