@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # Keep the token out of .git/config, where any dependency installed below could read it.
           persist-credentials: false
@@ -28,7 +28,7 @@ jobs:
       # Nothing needs building when the pull request is closing — the preview is only being removed.
       - name: Set up Node
         if: github.event.action != 'closed'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
