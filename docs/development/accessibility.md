@@ -22,6 +22,7 @@ Where this document and WCAG disagree, WCAG wins and this document is wrong; fix
 | Check | How | When |
 | --- | --- | --- |
 | Source checks | `npm run test:a11y` (`tests/accessibility.test.mjs`, Node's own test runner, no packages) | Every pull request, in the Build workflow |
+| Contrast | `tests/contrast.test.mjs`, in the same run: every text and indicator pair from section 9, both themes | Every pull request, in the Build workflow |
 | Type-check and build | `npm run build` | Every pull request, in the Build workflow |
 | Manual pass | Sections 13 and 14 | Before merging any change to markup, colour, motion or keyboard behaviour |
 
@@ -167,7 +168,7 @@ colour roles below exist so that a contrast fix is one change per theme, not one
 | `--code-*` | Syntax highlighting, on `--raised` |
 | `--line` | Dividers and decorative borders. It is below 3:1 by design and must never be the only thing that shows where a control is or what state it is in |
 
-Measured values are in section 13. A change to any token value re-measures every pair it appears in.
+Measured values are in section 13; the contrast test re-measures every pair on each run.
 
 The demos' blue and gold cells (`--color-brand-500`, `--color-accent-500`) are what the styling example is
 demonstrating, so their fills stay; the text on them is what must pass.
@@ -202,20 +203,44 @@ stay the same (SC 1.3.2, 2.4.3). When building on it:
 - Do not use CSS `order` or `grid-auto-flow: dense` on a SelfAwareGrid, since the library's positions are DOM
   positions.
 
-## 13. Open items and measurements
+## 13. Measurements and open items
 
-Found by the audit on 2026-12-22, not fixed in the change that added this standard:
+### Contrast
 
-1. **Contrast at the current token values fails in several places.** Measured with the WCAG formula from the
-   HSL tokens:
-   - `--brand-text` is `--color-brand-500` in both themes: 3.62–3.97:1 on light surfaces, 4.20:1 on dark
-     `--raised` and 3.55:1 on the selected tab's tint. Needs 4.5:1.
-   - `--action` (white on `--color-brand-500`): 3.97:1. Needs 4.5:1.
-   - `--ink-on-brand` (white on the blue cells): 3.97:1, and 2.64:1 at the middle of the blue-to-gold corners.
-   - Light syntax colours on `--raised`: strings 3.82, numbers 3.90, functions 4.42, comments 4.45. Dark
-     comments 4.22.
+Measured from the tokens in `src/style.css` with the WCAG 2.2 formula by `tests/contrast.test.mjs`, which fails
+if any pair drops below its minimum **(test)**. Run `node tests/contrast.test.mjs --print` to list every pair.
 
-   The fix changes token values only and is kept in its own commit so it can be kept or dropped on its own.
+| Pair | Light | Dark | Needs |
+| --- | --- | --- | --- |
+| `--ink` on surface / panel / raised | 17.09 / 17.90 / 16.31 | 18.52 / 17.56 / 15.91 | 4.5 |
+| `--ink-muted` on surface / panel / raised | 5.40 / 5.65 / 5.15 | 6.88 / 6.52 / 5.91 | 4.5 |
+| `--brand-text` on surface / panel / raised | 6.71 / 7.03 / 6.41 | 7.16 / 6.79 / 6.15 | 4.5 |
+| `--brand-text` on the selected tab's tint | 5.32 | 5.20 | 4.5 |
+| White on `--action` / `--action-hover` | 5.14 / 7.03 | 5.14 / 7.03 | 4.5 |
+| `--ink-on-brand` on a blue cell | 4.51 | 4.51 | 4.5 |
+| `--ink-on-brand` across a blue-to-gold corner (25 / 50 / 75%) | 5.22 / 6.79 / 9.34 | same | 4.5 |
+| `--ink-on-fill` on a gold cell | 12.91 | 12.91 | 4.5 |
+| Lowest `--code-*` on raised | 4.62 (numbers, comments) | 4.69 (comments) | 4.5 |
+| Focus outline on surface / panel / raised | 3.79 / 3.97 / 3.62 | 4.89 / 4.63 / 4.20 | 3 |
+| Hero "Aware" (display size) on surface | 3.79 | 4.89 | 3 |
+
+Token values, as of 2026-12-22:
+
+- `--brand-text`: `--color-brand-700` in light, `--color-brand-400` in dark. Was `--color-brand-500` in both (3.62–3.97
+  light, 3.55–4.20 dark).
+- `--action` / `--action-hover`: `--color-brand-600` / `--color-brand-700`. Was 500 / 600 (white on 500 is 3.97).
+- `--ink-on-brand`: `--ink-on-fill`, the dark ink the gold cells already used. Was white (3.97 on blue, 2.64 at the
+  middle of a corner).
+- Light syntax colours darkened by 1–4 lightness points (strings 34→30%, numbers 42→38%, functions 32→31%,
+  comments 46→45%); dark comments lightened 52→55%. Hues are unchanged.
+
+`--ink-on-brand` on a blue cell has the least headroom (4.51). Do not lighten `--color-brand-500` or the ink
+without re-running the check.
+
+### Open items
+
+None at AA from the 2026-12-22 audit. Not checked by machine, and so part of the manual pass: screen-reader
+output, the deploy preview at 320 px and at 200% zoom, and the reduced-motion start state.
 
 ## 14. Manual pass
 
