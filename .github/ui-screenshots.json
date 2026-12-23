@@ -31,7 +31,7 @@
     { "name": "Resize handle, hovered", "path": "/", "viewports": ["desktop"], "selector": "#navigation div:has(> [role=\"separator\"])", "actions": [{ "hover": "#navigation [role=\"separator\"]" }] },
     { "name": "Arrow pad, hovered", "path": "/", "viewports": ["desktop"], "selector": "[aria-label=\"Move the selection\"]", "actions": [{ "hover": "[aria-label=\"Move up\"]" }] },
     { "name": "Styling cell, hovered", "path": "/", "viewports": ["desktop"], "selector": "#styling div:has(> [aria-label=\"Inspect cell 0\"])", "actions": [{ "hover": "[aria-label=\"Inspect cell 10\"]" }] },
-    { "name": "Game of Life buttons, hovered", "path": "/", "viewports": ["desktop"], "selector": "#life .mt-8", "actions": [{ "hover": "#life button:has-text(\"Start over\")" }] },
+    { "name": "Game of Life buttons, hovered", "path": "/", "viewports": ["desktop"], "selector": "#life .flex-wrap:has(button)", "actions": [{ "hover": "#life button:has-text(\"Start over\")" }] },
     { "name": "Install command, hovered", "path": "/", "viewports": ["desktop"], "selector": "#docs div:has(> [aria-label=\"Package manager\"])", "actions": [{ "hover": "#docs [aria-label=\"Copy: npm install self-aware-grid\"]" }] },
     { "name": "Footer link, hovered", "path": "/", "viewports": ["desktop"], "selector": "footer", "actions": [{ "hover": "footer a:has-text(\"Jaiden DeChon\")" }] }
   ]
