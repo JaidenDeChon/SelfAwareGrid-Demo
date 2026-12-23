@@ -18,6 +18,12 @@
     { "name": "Navigation demo", "path": "/", "selector": "#navigation" },
     { "name": "Styling demo", "path": "/", "selector": "#styling" },
     { "name": "Game of Life demo", "path": "/", "selector": "#life" },
-    { "name": "Docs", "path": "/", "selector": "#docs" }
+    { "name": "Docs", "path": "/", "selector": "#docs" },
+    { "name": "Skip link focused", "path": "/", "viewports": ["desktop"], "full_page": false, "actions": [{ "press": "Tab" }] },
+    {
+      "name": "Styling demo, cell inspected", "path": "/", "selector": "#styling",
+      "actions": [{ "scroll_to": "#styling .cell" }, { "click": "#styling .cell" }]
+    },
+    { "name": "Footer", "path": "/", "selector": "footer" }
   ]
 }
