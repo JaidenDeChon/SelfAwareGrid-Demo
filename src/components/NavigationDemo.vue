@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, useTemplateRef, watch } from 'vue';
+import { nextTick, ref, useId, useTemplateRef, watch } from 'vue';
 import ResizablePanel from './ResizablePanel.vue';
 import CodeBlock from './CodeBlock.vue';
 import StatChip from './StatChip.vue';
@@ -13,6 +13,14 @@ const { grid, columnCount, rowCount, refresh } = useSelfAwareGrid(gridElement);
 
 const cellCount = ref(initialCellCount(24));
 const activeIndex = ref(0);
+
+const hintId = useId();
+
+/**
+ * The arrow pad moves the selection without moving focus, so a screen reader user pressing it would hear
+ * nothing change. This is read out through a polite live region instead (WCAG 2.2 SC 4.1.3).
+ */
+const announcement = ref('');
 
 watch(cellCount, () => {
     if (activeIndex.value >= cellCount.value) activeIndex.value = cellCount.value - 1;
@@ -45,8 +53,15 @@ function move (direction: Direction, focusCell: boolean): void {
     void nextTick(() => {
         const cell = gridElement.value?.children[activeIndex.value] as HTMLElement | undefined;
         if (!cell) return;
-        if (focusCell) cell.focus();
-        else cell.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        if (focusCell) {
+            cell.focus();
+            return;
+        }
+
+        announcement.value = `Cell ${activeIndex.value} selected`;
+        // Smooth scrolling is motion too; a reader who has asked for less of it gets an instant jump.
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        cell.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
     });
 }
 
@@ -95,7 +110,7 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
 <template>
     <section id="navigation" class="scroll-mt-20 py-14 sm:py-20">
 
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-500">01 &mdash; Navigation</p>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-text">01 &mdash; Navigation</p>
         <h3 class="mt-3 font-display text-2xl font-extralight tracking-tight sm:text-3xl">Navigate a grid like a spreadsheet</h3>
         <!-- The package author's own description of the problem, kept word for word. -->
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -131,13 +146,25 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
             >Remove one</button>
         </div>
 
-        <h4 class="mt-8 font-display text-lg font-extralight tracking-tight">
+        <h4 :id="hintId" class="mt-8 font-display text-lg font-extralight tracking-tight">
             Focus a grid item, then traverse using arrow-keys!
         </h4>
 
         <div class="mt-3">
             <ResizablePanel label="Resize the navigation demo grid" :initial-fraction="0.72">
-                <div ref="gridElement" class="sag-grid" @keydown="onKeydown">
+                <!--
+                    A named group, described by the heading above, so a screen reader announces what the cells
+                    are and how to move between them when focus first lands on one. Only the selected cell is
+                    in the tab order (a roving tabindex); the arrow keys move within the group.
+                -->
+                <div
+                    ref="gridElement"
+                    class="sag-grid"
+                    role="group"
+                    aria-label="Navigation demo grid"
+                    :aria-describedby="hintId"
+                    @keydown="onKeydown"
+                >
                     <button
                         v-for="index in cellCount"
                         :key="index"
@@ -160,6 +187,8 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
                     the grid in any direction.
                 </p>
             </div>
+
+            <p class="sr-only" aria-live="polite">{{ announcement }}</p>
 
             <div class="arrow-pad" role="group" aria-label="Move the selection">
                 <button
@@ -214,7 +243,7 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
 .cell[data-active] {
     border-color: transparent;
     background: var(--color-brand-500);
-    color: #ffffff;
+    color: var(--ink-on-brand);
     box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--color-brand-500);
 }
 

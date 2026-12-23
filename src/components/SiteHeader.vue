@@ -9,7 +9,11 @@ const { theme, toggle } = useTheme();
     <header class="sticky top-0 z-50 border-b border-line/70 bg-surface/80 backdrop-blur-md">
         <div class="shell flex h-16 items-center justify-between gap-3">
 
-            <a href="#top" class="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <!--
+                Named on the link itself, because below 360px the wordmark is hidden and only the (decorative)
+                mark is left. The name starts with the visible word so voice control still matches it.
+            -->
+            <a href="#top" class="flex min-w-0 items-center gap-2 sm:gap-2.5" aria-label="SelfAwareGrid, back to top">
                 <LogoMark class="h-8 w-8 shrink-0 rounded-lg" />
                 <!-- Below 360px the third button leaves too little room for the wordmark; the mark alone carries it. -->
                 <span class="hidden truncate font-display text-lg font-normal tracking-tight min-[360px]:block sm:text-xl">SelfAwareGrid</span>
@@ -21,14 +25,14 @@ const { theme, toggle } = useTheme();
                     href="https://github.com/JaidenDeChon/SelfAwareGrid"
                     target="_blank"
                     rel="noreferrer"
-                >GitHub</a>
+                >GitHub<span class="sr-only"> (opens in a new tab)</span></a>
 
                 <a
                     class="rounded-lg border border-line px-2.5 py-1.5 text-xs text-ink-muted transition-colors duration-150 hover:border-brand-500 hover:text-ink sm:px-3 sm:text-sm"
                     href="https://www.npmjs.com/package/self-aware-grid"
                     target="_blank"
                     rel="noreferrer"
-                >npm</a>
+                >npm<span class="sr-only"> (opens in a new tab)</span></a>
 
                 <button
                     type="button"

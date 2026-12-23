@@ -27,7 +27,8 @@ import { docsParts } from '../docs';
 </template>
 
 <style scoped>
-.markdown :deep(h2) {
+/* The README's ## and ### arrive here as h3 and h4; see docs.ts. Their look is unchanged. */
+.markdown :deep(h3) {
     scroll-margin-top: 6rem;
     margin-top: 3rem;
 
@@ -37,11 +38,11 @@ import { docsParts } from '../docs';
     letter-spacing: -0.01em;
 }
 
-.markdown:first-child :deep(h2:first-child) {
+.markdown:first-child :deep(h3:first-child) {
     margin-top: 0;
 }
 
-.markdown :deep(h3) {
+.markdown :deep(h4) {
     scroll-margin-top: 6rem;
     margin-top: 2.25rem;
 

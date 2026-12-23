@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, useId } from 'vue';
 import { docsHeadings } from '../docs';
 import { useScrollSpy } from '../composables/useScrollSpy';
 
@@ -45,6 +45,7 @@ const indent: Record<number, string> = {
  * there it collapses behind its own heading instead. The sticky rail is always open.
  */
 const open = ref(false);
+const listId = useId();
 </script>
 
 <template>
@@ -55,6 +56,7 @@ const open = ref(false);
                 type="button"
                 class="flex w-full items-center justify-between gap-3 font-mono text-xs uppercase tracking-wider text-ink-muted lg:hidden"
                 :aria-expanded="open"
+                :aria-controls="listId"
                 @click="open = !open"
             >
                 Contents
@@ -75,7 +77,7 @@ const open = ref(false);
 
             <p class="hidden font-mono text-xs uppercase tracking-wider text-ink-muted lg:block">Contents</p>
 
-            <ul class="mt-3 space-y-1.5 border-l border-line lg:block" :class="open ? '' : 'hidden'">
+            <ul :id="listId" class="mt-3 space-y-1.5 border-l border-line lg:block" :class="open ? '' : 'hidden'">
                 <li v-for="entry in entries" :key="entry.id">
                     <!--
                         The active entry gets the full treatment. Hovering a different entry previews it in a

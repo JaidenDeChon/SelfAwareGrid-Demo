@@ -39,6 +39,11 @@
     --color-line: var(--line);
     --color-ink: var(--ink);
     --color-ink-muted: var(--ink-muted);
+
+    /* Colour roles for accessibility; see docs/development/accessibility.md, "Colour and contrast". */
+    --color-brand-text: var(--brand-text);
+    --color-action: var(--action);
+    --color-action-hover: var(--action-hover);
 }
 
 :root {
@@ -50,20 +55,37 @@
     --ink-muted: hsl(215 16% 42%);
 
     /*
+     * Colour roles. Every colour that carries text or a control's state goes through one of these, so contrast
+     * is fixed in one place per theme rather than in each component (docs/development/accessibility.md).
+     *   brand-text   brand-coloured text at body sizes: eyebrows, readouts, the selected install tab, links
+     *   action       the filled call-to-action button, which carries white text
+     *   ink-on-fill  dark text on the demos' bright cells (gold, and the blue-to-gold corners). It is the same
+     *                in both themes, because the cells themselves are
+     *   ink-on-brand text on the demos' brand-blue cells
+     */
+    --brand-text: var(--color-brand-700);
+    --action: var(--color-brand-600);
+    --action-hover: var(--color-brand-700);
+    --ink-on-fill: hsl(222 47% 11%);
+    --ink-on-brand: var(--ink-on-fill);
+
+    /*
      * Syntax palette. Every hue is derived from one of the two brand hues: blue (211) and gold (51).
      *   violet 255  — analogous to the blue, one step around the cool side
      *   cyan   190  — analogous to the blue, one step around the warm side
      *   amber   24  — split-complement of the blue, the same family the brand gold sits in
      *   pink   331  — triadic with the blue
      * In light mode the gold drops to 40 and darkens, since 51 at full lightness is unreadable on white.
+     * Every one of them is at least 4.5:1 on --raised, the code-block background, in its theme; the
+     * lightness values are the lightest (light theme) or darkest (dark theme) that clear it with a margin.
      */
     --code-keyword: hsl(255 62% 50%);
     --code-builtin: hsl(211 100% 42%);
-    --code-function: hsl(193 90% 32%);
-    --code-string: hsl(40 92% 34%);
-    --code-number: hsl(24 88% 42%);
+    --code-function: hsl(193 90% 31%);
+    --code-string: hsl(40 92% 30%);
+    --code-number: hsl(24 88% 38%);
     --code-attr: hsl(331 68% 46%);
-    --code-comment: hsl(215 16% 46%);
+    --code-comment: hsl(215 16% 45%);
     --code-punctuation: hsl(215 16% 40%);
 
     /* Split into channels and an alpha so a board can dim itself by overriding one of them. */
@@ -79,6 +101,8 @@
     --ink: hsl(210 40% 98%);
     --ink-muted: hsl(215 18% 62%);
 
+    --brand-text: var(--color-brand-400);
+
     /* Same hues as above, lifted for a dark background; the gold stays at the brand's own 51. */
     --code-keyword: hsl(255 85% 76%);
     --code-builtin: hsl(211 100% 66%);
@@ -86,7 +110,7 @@
     --code-string: hsl(51 85% 63%);
     --code-number: hsl(28 92% 66%);
     --code-attr: hsl(331 76% 71%);
-    --code-comment: hsl(215 16% 52%);
+    --code-comment: hsl(215 16% 55%);
     --code-punctuation: hsl(215 18% 62%);
 
     --life-alive-rgb: 0 123 255;
@@ -96,6 +120,12 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        /*
+         * The header is sticky and 4rem tall. Without this, the browser scrolls a newly focused element (or a
+         * #fragment target) to the very top of the viewport, underneath the header, where it cannot be seen
+         * (WCAG 2.2 SC 2.4.11). 5rem clears the header with a little room to spare.
+         */
+        scroll-padding-top: 5rem;
         -webkit-text-size-adjust: 100%;
     }
 
@@ -119,6 +149,14 @@
     :focus-visible {
         outline: 2px solid var(--color-brand-500);
         outline-offset: 2px;
+    }
+
+    /*
+     * The skip link's target. It takes focus only from the skip link (tabindex="-1"), and an outline round the
+     * whole page tells nobody anything, so this one element goes without. Nothing else may remove the outline.
+     */
+    main:focus {
+        outline: none;
     }
 
     /*
@@ -254,6 +292,33 @@
         .control-button {
             transition: none;
         }
+    }
+
+    /*
+     * "Skip to main content". Visually hidden until it takes focus, then shown over the header's top-left
+     * corner so it is the first thing a keyboard user sees.
+     */
+    .skip-link {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 60;
+
+        padding: 0.6rem 1rem;
+
+        border: 1px solid var(--color-brand-500);
+        border-radius: 0.6rem;
+        background-color: var(--panel);
+
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 500;
+
+        transform: translateY(-200%);
+    }
+
+    .skip-link:focus {
+        transform: none;
     }
 
     /* Page gutter — 16px on phones, roomier once there is space. */
