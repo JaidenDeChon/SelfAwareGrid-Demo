@@ -215,12 +215,12 @@ Rules:
 | `src/links.ts` | The package's GitHub and npm links, for header and footer |
 
 **Buttons** are one family in `style.css`: `btn`, one look, one size. All share `rounded-control`, medium weight,
-fade transitions and a pointer-gated hover.
+fade transitions and a pointer-gated hover; a disabled button is at 50% opacity.
 
 | Class | Look or size | Used for |
 |---|---|---|
 | `btn-primary` | `action` fill, `ink-on-action` text, hover `action-hover` | "Try the demo" (one per page) |
-| `btn-outline` | `panel` fill, `line` border, `ink` text; hover `primary` border and 10% wash; pressed 25% wash | Every other button |
+| `btn-outline` | `panel` fill, `line` border, `ink` text; hover `primary` border and 10% wash; pressed 25% wash; disabled `ink-muted` text | Every other button |
 | `btn-sm` | xs, 30px tall | Copy, "fit", the hero's pause (copy and fit add `font-mono`) |
 | `btn-md` | sm, 42px tall | Demo actions, header links, the skip link |
 | `btn-lg` | base, 50px tall | The call to action |

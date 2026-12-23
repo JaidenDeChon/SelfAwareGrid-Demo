@@ -404,6 +404,10 @@
         background-color: color-mix(in srgb, var(--primary) 25%, transparent);
     }
 
+    .btn-outline:disabled {
+        color: var(--ink-muted);
+    }
+
     .btn:disabled {
         opacity: 0.5;
         cursor: not-allowed;
