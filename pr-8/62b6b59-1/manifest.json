@@ -34,7 +34,7 @@
       "after": "hero__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 210111,
+      "changed_pixels": 198940,
       "diff": "hero__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -51,7 +51,7 @@
       "after": "examples__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 359292,
+      "changed_pixels": 351284,
       "diff": "examples__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -68,7 +68,7 @@
       "after": "navigation-demo__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 30492,
+      "changed_pixels": 26094,
       "diff": "navigation-demo__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -85,7 +85,7 @@
       "after": "styling-demo__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 21724,
+      "changed_pixels": 18583,
       "diff": "styling-demo__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -102,7 +102,7 @@
       "after": "game-of-life-demo__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 179510,
+      "changed_pixels": 174162,
       "diff": "game-of-life-demo__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -119,7 +119,7 @@
       "after": "docs__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 283122,
+      "changed_pixels": 284442,
       "diff": "docs__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -136,7 +136,7 @@
       "after": "skip-link-focused__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 94175,
+      "changed_pixels": 105740,
       "diff": "skip-link-focused__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -153,7 +153,7 @@
       "after": "styling-demo-cell-inspected__desktop__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 23805,
+      "changed_pixels": 18901,
       "diff": "styling-demo-cell-inspected__desktop__dark__diff.png",
       "result": "changed"
     },
@@ -204,7 +204,7 @@
       "after": "hero__phone__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 67213,
+      "changed_pixels": 60536,
       "diff": "hero__phone__dark__diff.png",
       "result": "changed"
     },
@@ -221,7 +221,7 @@
       "after": "examples__phone__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 173044,
+      "changed_pixels": 178549,
       "diff": "examples__phone__dark__diff.png",
       "result": "changed"
     },
@@ -238,7 +238,7 @@
       "after": "navigation-demo__phone__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 16563,
+      "changed_pixels": 12014,
       "diff": "navigation-demo__phone__dark__diff.png",
       "result": "changed"
     },
@@ -255,7 +255,7 @@
       "after": "styling-demo__phone__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 16157,
+      "changed_pixels": 11620,
       "diff": "styling-demo__phone__dark__diff.png",
       "result": "changed"
     },
@@ -272,7 +272,7 @@
       "after": "game-of-life-demo__phone__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 89531,
+      "changed_pixels": 86177,
       "diff": "game-of-life-demo__phone__dark__diff.png",
       "result": "changed"
     },
@@ -289,7 +289,7 @@
       "after": "docs__phone__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 108730,
+      "changed_pixels": 104909,
       "diff": "docs__phone__dark__diff.png",
       "result": "changed"
     },
@@ -306,7 +306,7 @@
       "after": "styling-demo-cell-inspected__phone__dark__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 16997,
+      "changed_pixels": 11874,
       "diff": "styling-demo-cell-inspected__phone__dark__diff.png",
       "result": "changed"
     },
@@ -357,7 +357,7 @@
       "after": "hero__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 76459,
+      "changed_pixels": 67331,
       "diff": "hero__desktop__light__diff.png",
       "result": "changed"
     },
@@ -374,7 +374,7 @@
       "after": "examples__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 336426,
+      "changed_pixels": 327915,
       "diff": "examples__desktop__light__diff.png",
       "result": "changed"
     },
@@ -391,7 +391,7 @@
       "after": "navigation-demo__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 24298,
+      "changed_pixels": 20085,
       "diff": "navigation-demo__desktop__light__diff.png",
       "result": "changed"
     },
@@ -408,7 +408,7 @@
       "after": "styling-demo__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 18781,
+      "changed_pixels": 16069,
       "diff": "styling-demo__desktop__light__diff.png",
       "result": "changed"
     },
@@ -425,7 +425,7 @@
       "after": "game-of-life-demo__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 175977,
+      "changed_pixels": 170271,
       "diff": "game-of-life-demo__desktop__light__diff.png",
       "result": "changed"
     },
@@ -442,7 +442,7 @@
       "after": "docs__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 189334,
+      "changed_pixels": 190464,
       "diff": "docs__desktop__light__diff.png",
       "result": "changed"
     },
@@ -459,7 +459,7 @@
       "after": "skip-link-focused__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 77078,
+      "changed_pixels": 71231,
       "diff": "skip-link-focused__desktop__light__diff.png",
       "result": "changed"
     },
@@ -476,7 +476,7 @@
       "after": "styling-demo-cell-inspected__desktop__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 20912,
+      "changed_pixels": 16360,
       "diff": "styling-demo-cell-inspected__desktop__light__diff.png",
       "result": "changed"
     },
@@ -527,7 +527,7 @@
       "after": "hero__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 23934,
+      "changed_pixels": 24655,
       "diff": "hero__phone__light__diff.png",
       "result": "changed"
     },
@@ -544,7 +544,7 @@
       "after": "examples__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 162693,
+      "changed_pixels": 162952,
       "diff": "examples__phone__light__diff.png",
       "result": "changed"
     },
@@ -561,7 +561,7 @@
       "after": "navigation-demo__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 14026,
+      "changed_pixels": 9846,
       "diff": "navigation-demo__phone__light__diff.png",
       "result": "changed"
     },
@@ -578,7 +578,7 @@
       "after": "styling-demo__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 13118,
+      "changed_pixels": 8979,
       "diff": "styling-demo__phone__light__diff.png",
       "result": "changed"
     },
@@ -595,7 +595,7 @@
       "after": "game-of-life-demo__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 79746,
+      "changed_pixels": 77367,
       "diff": "game-of-life-demo__phone__light__diff.png",
       "result": "changed"
     },
@@ -612,7 +612,7 @@
       "after": "docs__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 102492,
+      "changed_pixels": 99005,
       "diff": "docs__phone__light__diff.png",
       "result": "changed"
     },
@@ -629,7 +629,7 @@
       "after": "styling-demo-cell-inspected__phone__light__after.png",
       "before_status": "ok",
       "before_http": 200,
-      "changed_pixels": 13866,
+      "changed_pixels": 9226,
       "diff": "styling-demo-cell-inspected__phone__light__diff.png",
       "result": "changed"
     },
