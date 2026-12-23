@@ -17,16 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          # Keep the token out of .git/config, where any dependency installed below could read it.
+          persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
 
+      # Lifecycle scripts are skipped so a compromised dependency cannot run code at install time. Nothing in the
+      # lockfile needs them for the build (esbuild and Tailwind ship their binaries as optional dependencies).
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       # Source checks for docs/development/accessibility.md. Node's own test runner, so no extra packages.
       - name: Accessibility checks

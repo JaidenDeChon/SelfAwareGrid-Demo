@@ -1,5 +1,6 @@
 import { marked } from 'marked';
 import readme from 'self-aware-grid/README.md?raw';
+import { sanitizeChildren } from './sanitize';
 
 export interface DocsHeading {
     id: string;
@@ -59,6 +60,10 @@ function splitLeadingComment (source: string): { label: string; code: string } {
 const rendered = marked.parse(forThisPage(readme), { async: false }) as string;
 
 const parsed = new DOMParser().parseFromString(rendered, 'text/html');
+
+// The README comes from the npm registry and `marked` passes raw HTML through, so strip anything markdown itself
+// would not produce before any of it reaches `v-html` below.
+sanitizeChildren(parsed.body);
 const headings: DocsHeading[] = [];
 
 /*
