@@ -66,6 +66,8 @@ jobs:
       - uses: JaidenDeChon/PR-audits-and-workflows/ui-screenshots@main
         with:
           pr: ${{ inputs.pr }}
+          # Show every pair inline in the description, never behind a folder link.
+          max_pairs: 80
           # Preview mode (default): before is production, after is the PR's deploy
           # preview. Set before_url, after_url and wait_for in the settings file.
           #
