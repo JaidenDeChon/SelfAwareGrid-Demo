@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from 'vue';
+import { useCopy } from '../composables/useCopy';
 
 const managers = [
     { id: 'npm', command: 'npm install self-aware-grid' },
@@ -41,19 +42,7 @@ function onTabKeydown (event: KeyboardEvent, index: number): void {
     void nextTick(() => document.getElementById(tabId(managers[target].id))?.focus());
 }
 
-const copied = ref(false);
-let timer: ReturnType<typeof setTimeout> | undefined;
-
-async function copy (): Promise<void> {
-    try {
-        await navigator.clipboard.writeText(command.value);
-        copied.value = true;
-        clearTimeout(timer);
-        timer = setTimeout(() => { copied.value = false; }, 1600);
-    } catch {
-        // Clipboard access can be blocked; the command is selectable either way.
-    }
-}
+const { copied, copy } = useCopy();
 </script>
 
 <template>
@@ -66,7 +55,7 @@ async function copy (): Promise<void> {
     <div class="w-full min-w-0">
 
         <div
-            class="flex flex-wrap items-center gap-1 rounded-t-xl border border-b-0 border-line bg-raised px-3 py-2"
+            class="flex flex-wrap items-center gap-1 rounded-t-panel border border-b-0 border-line bg-raised px-3 py-2"
             role="tablist"
             aria-label="Package manager"
         >
@@ -83,9 +72,9 @@ async function copy (): Promise<void> {
                 :aria-selected="active === manager.id"
                 :aria-controls="panelId"
                 :tabindex="active === manager.id ? 0 : -1"
-                class="rounded-md border px-2 py-1 font-mono text-xs transition-colors duration-150"
+                class="rounded-control border px-2 py-1 font-mono text-xs transition-colors duration-fade"
                 :class="active === manager.id
-                    ? 'border-brand-500 bg-brand-500/15 text-brand-text'
+                    ? 'border-primary bg-primary/15 text-brand-text'
                     : 'border-transparent text-ink-muted hover:text-ink'"
                 @click="active = manager.id"
                 @keydown="onTabKeydown($event, index)"
@@ -96,12 +85,12 @@ async function copy (): Promise<void> {
             <!-- Square top corners, since the header sits directly on this border. -->
             <button
                 type="button"
-                class="install-command flex w-full items-center justify-between gap-4 rounded-b-xl border border-line bg-raised px-4 py-3 text-left font-mono text-sm text-ink transition-colors duration-150"
+                class="install-command flex w-full items-center justify-between gap-4 rounded-b-panel border border-line bg-raised px-4 py-3 text-left font-mono text-sm text-ink"
                 :aria-label="`Copy: ${command}`"
-                @click="copy"
+                @click="copy(command)"
             >
                 <span class="truncate">{{ command }}</span>
-                <span class="copy-hint shrink-0 text-xs text-ink-muted transition-colors duration-150" aria-hidden="true">
+                <span class="copy-hint shrink-0 text-xs text-ink-muted transition-colors duration-fade" aria-hidden="true">
                     {{ copied ? 'copied' : 'copy' }}
                 </span>
             </button>
@@ -117,18 +106,21 @@ async function copy (): Promise<void> {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
 
-    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    transition:
+        border-color var(--duration-fade) var(--ease-standard),
+        box-shadow var(--duration-fade) var(--ease-standard),
+        background-color var(--duration-fade) var(--ease-standard);
 }
 
 .install-command:hover,
 .install-command:focus-visible {
-    border-color: var(--color-brand-500);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-500) 14%, transparent);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
 }
 
 .install-command:hover .copy-hint,
 .install-command:focus-visible .copy-hint {
-    color: var(--color-brand-text);
+    color: var(--brand-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

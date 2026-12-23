@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppHeading from './AppHeading.vue';
 import CodeBlock from './CodeBlock.vue';
 import InstallTabs from './InstallTabs.vue';
 import { docsParts } from '../docs';
@@ -7,10 +8,10 @@ import { docsParts } from '../docs';
 <template>
     <section id="docs" class="scroll-mt-20 border-t border-line py-14 sm:py-20">
 
-        <h2 class="font-display text-3xl font-extralight tracking-tight sm:text-4xl">Documentation</h2>
+        <AppHeading :level="2" variant="section">Documentation</AppHeading>
 
         <div class="mt-10 min-w-0">
-            <h3 class="scroll-mt-24 font-display text-xl font-extralight tracking-tight">Installation</h3>
+            <AppHeading :level="3" variant="subsection" class="scroll-mt-24">Installation</AppHeading>
             <div class="mt-4 max-w-md">
                 <InstallTabs />
             </div>
@@ -27,15 +28,28 @@ import { docsParts } from '../docs';
 </template>
 
 <style scoped>
-/* The README's ## and ### arrive here as h3 and h4; see docs.ts. Their look is unchanged. */
+/*
+ * The README arrives as HTML, so its headings can't use AppHeading. They take the same roles from the same tokens
+ * instead: its ## arrives here as h3 (see docs.ts) and takes `subsection`, the demo titles' role; its ### arrives
+ * as h4 and takes `small`. Each step down is clearly smaller than the one above it. See the type roles in
+ * docs/design/design-system.md, and keep these in step with AppHeading.vue.
+ */
 .markdown :deep(h3) {
     scroll-margin-top: 6rem;
     margin-top: 3rem;
 
     font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 200;
-    letter-spacing: -0.01em;
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+    font-weight: var(--font-weight-extralight);
+    letter-spacing: var(--tracking-tight);
+}
+
+@media (min-width: 40rem) {
+    .markdown :deep(h3) {
+        font-size: var(--text-3xl);
+        line-height: var(--text-3xl--line-height);
+    }
 }
 
 .markdown:first-child :deep(h3:first-child) {
@@ -47,8 +61,10 @@ import { docsParts } from '../docs';
     margin-top: 2.25rem;
 
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 200;
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    font-weight: var(--font-weight-extralight);
+    letter-spacing: var(--tracking-tight);
 }
 
 .markdown :deep(p) {
@@ -70,18 +86,18 @@ import { docsParts } from '../docs';
 }
 
 .markdown :deep(li)::marker {
-    color: var(--color-brand-500);
+    color: var(--primary);
 }
 
 .markdown :deep(strong) {
     color: var(--ink);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .markdown :deep(a) {
     color: var(--ink);
     text-decoration: underline;
-    text-decoration-color: var(--color-brand-500);
+    text-decoration-color: var(--primary);
     text-underline-offset: 4px;
 }
 

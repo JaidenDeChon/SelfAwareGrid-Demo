@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef } from 'vue';
 import { highlight } from '../highlight';
+import { useCopy } from '../composables/useCopy';
 
 const props = withDefaults(defineProps<{
     code: string;
@@ -49,23 +50,11 @@ onBeforeUnmount(() => {
     observer = null;
 });
 
-const copied = ref(false);
-let timer: ReturnType<typeof setTimeout> | undefined;
-
-async function copy (): Promise<void> {
-    try {
-        await navigator.clipboard.writeText(props.code);
-        copied.value = true;
-        clearTimeout(timer);
-        timer = setTimeout(() => { copied.value = false; }, 1600);
-    } catch {
-        // Clipboard access can be blocked; the code is selectable either way.
-    }
-}
+const { copied, copy } = useCopy();
 </script>
 
 <template>
-    <div class="w-full min-w-0 overflow-hidden rounded-xl border border-line bg-raised">
+    <div class="w-full min-w-0 overflow-hidden rounded-panel border border-line bg-raised">
 
         <!-- The copy button lives in its own row rather than floating over the code, which would sit on top of
              long lines once the block scrolls sideways on a phone. -->
@@ -74,9 +63,9 @@ async function copy (): Promise<void> {
             <!-- Described by the header, so each of the page's many "copy" buttons says which code it copies. -->
             <button
                 type="button"
-                class="mt-px shrink-0 rounded-md border border-line bg-panel px-2.5 py-1 font-mono text-xs text-ink-muted transition-colors duration-150 hover:border-brand-500 hover:text-ink"
+                class="btn btn-outline btn-sm mt-px shrink-0 font-mono"
                 :aria-describedby="labelId"
-                @click="copy"
+                @click="copy(code)"
             >{{ copied ? 'copied' : 'copy' }}</button>
         </div>
 
@@ -85,7 +74,7 @@ async function copy (): Promise<void> {
         <!-- eslint-disable-next-line vue/no-v-html -->
         <pre
             ref="pre"
-            class="overflow-x-auto p-4 font-mono text-[0.8rem] leading-relaxed text-ink"
+            class="overflow-x-auto p-4 font-mono text-code leading-relaxed text-ink"
             :class="maxHeight ? 'overflow-y-auto' : ''"
             :style="maxHeight ? { maxHeight } : undefined"
             :tabindex="scrolls ? 0 : undefined"
