@@ -13,9 +13,9 @@ const roles: Record<Role, string> = {
     title: 'font-display text-4xl font-normal leading-display tracking-tight sm:text-6xl lg:text-7xl',
     /** "Examples", "Documentation". */
     section: 'font-display text-3xl font-extralight tracking-tight sm:text-4xl',
-    /** Each demo's title. */
+    /** Each demo's title, "Installation", and the README's top-level headings (styled in DocsSection.vue). */
     subsection: 'font-display text-2xl font-extralight tracking-tight sm:text-3xl',
-    /** "Installation", and the README's h3s. */
+    /** The README's second-level headings (styled in DocsSection.vue). */
     small: 'font-display text-xl font-extralight tracking-tight',
     /** The short line above a demo's controls: "Rules:", "Resize me!". */
     minor: 'font-display text-lg font-extralight tracking-tight'

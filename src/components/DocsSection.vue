@@ -11,7 +11,7 @@ import { docsParts } from '../docs';
         <AppHeading :level="2" variant="section">Documentation</AppHeading>
 
         <div class="mt-10 min-w-0">
-            <AppHeading :level="3" variant="small" class="scroll-mt-24">Installation</AppHeading>
+            <AppHeading :level="3" variant="subsection" class="scroll-mt-24">Installation</AppHeading>
             <div class="mt-4 max-w-md">
                 <InstallTabs />
             </div>
@@ -29,9 +29,10 @@ import { docsParts } from '../docs';
 
 <style scoped>
 /*
- * The README arrives as HTML, so its headings can't use AppHeading. They take their values from the same theme
- * tokens instead. Its ## and ### arrive here as h3 and h4 (see docs.ts), and their look is unchanged. Their sizes
- * and tracking differ slightly from the component roles today; that is decision D4 in docs/design/design-system.md.
+ * The README arrives as HTML, so its headings can't use AppHeading. They take the same roles from the same tokens
+ * instead: its ## arrives here as h3 (see docs.ts) and takes `subsection`, the demo titles' role; its ### arrives
+ * as h4 and takes `small`. Each step down is clearly smaller than the one above it. See the type roles in
+ * docs/design/design-system.md, and keep these in step with AppHeading.vue.
  */
 .markdown :deep(h3) {
     scroll-margin-top: 6rem;
@@ -39,8 +40,16 @@ import { docsParts } from '../docs';
 
     font-family: var(--font-display);
     font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
     font-weight: var(--font-weight-extralight);
-    letter-spacing: -0.01em;
+    letter-spacing: var(--tracking-tight);
+}
+
+@media (min-width: 40rem) {
+    .markdown :deep(h3) {
+        font-size: var(--text-3xl);
+        line-height: var(--text-3xl--line-height);
+    }
 }
 
 .markdown:first-child :deep(h3:first-child) {
@@ -53,7 +62,9 @@ import { docsParts } from '../docs';
 
     font-family: var(--font-display);
     font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
     font-weight: var(--font-weight-extralight);
+    letter-spacing: var(--tracking-tight);
 }
 
 .markdown :deep(p) {

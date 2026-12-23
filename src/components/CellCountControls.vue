@@ -14,13 +14,13 @@ const MAX = 72;
     <div class="mt-4 flex flex-wrap items-center gap-3">
         <button
             type="button"
-            class="control-button"
+            class="btn btn-outline btn-md"
             :disabled="count >= MAX"
             @click="count = Math.min(MAX, count + 1)"
         >Add one</button>
         <button
             type="button"
-            class="control-button"
+            class="btn btn-outline btn-md"
             :disabled="count <= MIN"
             @click="count = Math.max(MIN, count - 1)"
         >Remove one</button>

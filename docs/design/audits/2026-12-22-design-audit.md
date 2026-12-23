@@ -14,8 +14,8 @@ everywhere. The drift was in three places, all fixed in this PR without changing
    cells, the add/remove controls, copy logic, header links).
 3. **Motion was 150ms everywhere and 700ms on entrance**, outside the 300ms / 100ms rule.
 
-Left for a decision (D1–D7 in the standard): the outline buttons, which come in four looks and four corner
-sizes, and a handful of smaller visible inconsistencies.
+Decisions D1–D7 (the outline buttons, which came in four looks and four corner sizes, and a handful of smaller
+visible inconsistencies) were decided on 2026-12-23 and are applied in this PR.
 
 ## Scorecard
 
@@ -24,12 +24,12 @@ sizes, and a handful of smaller visible inconsistencies.
 | A1 Colour literals in components | 7 | 0 | Logo artwork and the sample CSS snippet are content, not counted |
 | A2 Palette classes and `--color-brand-*` in components | 55 | 0 | The accessibility PR already moved the footer link's hover to `ink` |
 | A3 Dark-mode patches | 1 | 0 | Hero glow |
-| A4 Off-scale spacing | 3 | 2 | Arrow pad gap 0.4rem (D1), handle grip `gap-[3px]` (hairline detail, kept) |
+| A4 Off-scale spacing | 3 | 1 | Handle grip `gap-[3px]` (hairline detail, kept) |
 | A5 Off-scale type | 8 | 1 | Now named tokens; arrow glyph 1.1rem waits on D5 |
-| A6 Radius drift | 6 literal radii, 4 button radii | 1 literal, 4 button radii | Inline code keeps 0.3rem (text-sized); buttons wait on D1, D2 |
+| A6 Radius drift | 6 literal radii, 4 button radii | 1 literal, 3 corners | Inline code keeps 0.3rem (text-sized) |
 | A7 Z-index | 0 | 0 | Two layers, documented |
 | A10 Duplicated markup or logic | 8 patterns | 1 | Bullet list (two uses) left |
-| A11 Repeated class piles | 4 outline-button variants | 4 | D1 |
+| A11 Repeated class piles | 4 outline-button variants | 0 | One `.btn` family |
 | A12 Variant misuse | 0 | 0 | One solid primary per view |
 | A14 Icons | 1 | 1 | Text arrows on the pad (D5) |
 | A15 Motion off the rule | 27 | 0 | Life board fades exempt |
@@ -55,8 +55,8 @@ None. Nothing is unreadable or visibly wrong in either theme.
 | A10 | Grid and cell styles copied between the two grid demos. | `NavigationDemo.vue:184-211`, `StylingDemo.vue:165-192` | **Fixed:** `.demo-grid`, `.demo-cell` |
 | A10 | "Add one / Remove one" with the same limits written twice; clipboard logic twice; header links twice. | Both grid demos; `CodeBlock`, `InstallTabs`; `SiteHeader`, `SiteFooter` | **Fixed:** `CellCountControls`, `useCopy`, `links.ts` |
 | A15 | 150ms on every transition and 700ms on the page entrance, against the 300ms (moves) / 100ms (colour) rule. | 26 durations, 1 animation | **Fixed:** `duration-move`, `duration-fade`, easing tokens |
-| A11 | Four outline-button looks with different radii, padding, background and hover. | Header, `CodeBlock`, `ResizablePanel`, `.control-button`, arrow pad | **Open: D1** |
-| A6 | Corner radii 0.375, 0.5, 0.625 and 0.75rem across buttons of the same kind. | as above | **Open: D2** |
+| A11 | Four outline-button looks with different radii, padding, background and hover. | Header, `CodeBlock`, `ResizablePanel`, `.control-button`, arrow pad | **Fixed (D1):** `.btn` family |
+| A6 | Corner radii 0.375, 0.5, 0.625 and 0.75rem across buttons of the same kind. | as above | **Fixed (D2):** `rounded-control` (8px), `rounded-panel`, `rounded-full` |
 
 ### Taste (tidy when touching the file)
 
@@ -64,12 +64,12 @@ None. Nothing is unreadable or visibly wrong in either theme.
 |---|---|---|---|
 | A5 | Off-scale sizes written as arbitrary values: code 0.8rem, cell numbers 0.7rem, title leading 1.05, eyebrow tracking 0.2em. | `CodeBlock`, both grid demos, `HeroSection`, three demos | **Fixed:** named tokens, same values |
 | A6 | Literal radii `10px`, `0.6rem`, `0.75rem`, `1rem`. | demo cells, `.control-button`, arrow pad, Life panel | **Fixed:** tokens (0.6rem became 0.625rem, a 0.4px change) |
-| A4 | `.control-button` padding 0.6rem; arrow pad gap 0.4rem. | `style.css`, `NavigationDemo.vue` | Padding **fixed** (0.625rem); gap open (D1) |
-| — | Styling cells lift on hover, Navigation cells don't. | `StylingDemo.vue` | **Open: D3** |
-| — | README headings don't match the heading roles beside them; "Installation" is smaller than "Usage". | `DocsSection.vue` | **Open: D4** |
-| A14 | Arrow pad uses text glyphs at 1.1rem rather than the SVG icon style. | `NavigationDemo.vue` | **Open: D5** |
-| — | Two tint outliers, 14% and 22%. | `InstallTabs.vue`, `NavigationDemo.vue` | **Open: D6** |
-| A1 | `theme-color` is a literal `#0a0a0b` and stays dark in the light theme. | `index.html:6` | **Open: D7** |
+| A4 | `.control-button` padding 0.6rem; arrow pad gap 0.4rem. | `style.css`, `NavigationDemo.vue` | **Fixed:** button sizes; pad gap on the spacing scale |
+| — | Styling cells lift on hover, Navigation cells don't. | `StylingDemo.vue` | **Fixed (D3):** one hover in `.demo-cell` |
+| — | README headings don't match the heading roles beside them; "Installation" is smaller than "Usage". | `DocsSection.vue` | **Fixed (D4):** `subsection` and `small` |
+| A14 | Arrow pad uses text glyphs at 1.1rem rather than the SVG icon style. | `NavigationDemo.vue` | **Fixed (D5):** one SVG arrow, rotated |
+| — | Two tint outliers, 14% and 22%. | `InstallTabs.vue`, `NavigationDemo.vue` | **Fixed (D6):** 15% and 25% |
+| A1 | `theme-color` is a literal `#0a0a0b` and stays dark in the light theme. | `index.html:6` | **Fixed (D7):** `useTheme` sets it from `--surface` |
 | A10 | Bullet list written twice (hero points, Life rules), with different sizes and gaps. | `HeroSection`, `LifeDemo` | Open; share it if a third appears |
 | A17 | Arrow pad sets `grid-area` per button inline. | `NavigationDemo.vue:170` | Open; a class per direction would do |
 | — | The Styling demo's sample CSS shows `#FFD700`; the demo's own gold is `hsl(51 100% 50%)` (`#FFD900`). | `StylingDemo.vue:62-63` | Open; copy, not UI |
@@ -81,8 +81,8 @@ None. Nothing is unreadable or visibly wrong in either theme.
   `ink-on-action` (white, the text on the hero button, which #7 wrote as `text-white`), and the hero's
   display-size "Aware" uses `primary` (brand-500, which #7 keeps for it at 3:1) rather than a raw `brand-500`.
   #7's source checks in `tests/accessibility.test.mjs` read headings and colour classes from the markup, so two
-  of them were taught about `AppHeading` and `text-primary`; all 26 pass. #7's `.skip-link` still writes the
-  button padding and radius by hand (D1).
+  of them were taught about `AppHeading` and `text-primary`; all 26 pass. #7's `.skip-link` now takes its look
+  from the button family (D1); its markup is unchanged.
 - `tools/social-preview.html` hand-copies the dark tokens and `#007BFF`; it is a standalone render, so that is
   deliberate. It does not use `brand-text` or the new tokens, and doesn't need to.
 

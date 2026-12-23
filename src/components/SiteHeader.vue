@@ -24,7 +24,7 @@ const { theme, toggle } = useTheme();
                 <a
                     v-for="link in packageLinks"
                     :key="link.label"
-                    class="rounded-lg border border-line px-2.5 py-1.5 text-xs text-ink-muted transition-colors duration-fade hover:border-primary hover:text-ink sm:px-3 sm:text-sm"
+                    class="btn btn-outline btn-md"
                     :href="link.href"
                     target="_blank"
                     rel="noreferrer"
@@ -32,7 +32,7 @@ const { theme, toggle } = useTheme();
 
                 <button
                     type="button"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors duration-fade hover:border-primary hover:text-ink"
+                    class="btn btn-outline btn-icon"
                     :aria-label="`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`"
                     @click="toggle"
                 >

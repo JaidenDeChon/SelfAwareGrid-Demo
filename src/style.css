@@ -20,8 +20,12 @@
     --leading-display: 1.05;   /* the hero title */
     --tracking-eyebrow: 0.2em; /* the mono eyebrow above each demo */
 
-    /* Controls and demo cells share one corner, between rounded-lg and rounded-xl. */
-    --radius-control: 0.625rem;
+    /*
+     * Three corners. Controls and demo cells share one small corner, panels and other surfaces a softer one, and
+     * chips and pills go fully round (`rounded-full`). Nothing else.
+     */
+    --radius-control: 0.5rem;
+    --radius-panel: 1rem;
 
     /*
      * Motion. Things that move travel for about 300ms; colour changes, fades and anything else where nothing
@@ -310,69 +314,117 @@
 }
 
 @layer components {
-    /* The demo sections' shared control: "Add one", "Remove one", "Start over with a random seed". */
-    .control-button {
-        padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
+    /*
+     * The button family. Every button on the page is `btn` plus one look and one size:
+     *   looks  btn-primary  the filled call to action (one per page)
+     *          btn-outline  everything else: panel background, `line` border, primary border and a 10% wash on hover
+     *   sizes  btn-sm       compact utility buttons (copy, fit, the hero's pause)
+     *          btn-md       the default: demo actions, header links
+     *          btn-lg       the call to action
+     *          btn-icon     a square holding one icon, as tall as md; `--btn-icon` sets another side
+     * The skip link is an outline md button too, so it joins the same selectors.
+     */
+    .btn,
+    .skip-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--spacing) * 2);
 
-        border: 1px solid var(--line);
+        border: 1px solid transparent;
         border-radius: var(--radius-control);
-        background-color: var(--panel);
 
-        color: var(--ink);
-        font-size: var(--text-sm);
         font-weight: var(--font-weight-medium);
 
+        cursor: pointer;
+        /* Keep a quick second tap from being read as a double-tap zoom. */
+        touch-action: manipulation;
         transition:
+            color var(--duration-fade) var(--ease-standard),
             border-color var(--duration-fade) var(--ease-standard),
             background-color var(--duration-fade) var(--ease-standard);
     }
 
+    .btn-primary {
+        background-color: var(--action);
+        color: var(--ink-on-action);
+    }
+
+    .btn-outline,
+    .skip-link {
+        border-color: var(--line);
+        background-color: var(--panel);
+        color: var(--ink);
+    }
+
+    /* Each size sets its own line height, so a button's height is fixed: sm 30px, md 42px, lg 50px. */
+    .btn-sm {
+        padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+        font-size: var(--text-xs);
+        line-height: calc(var(--spacing) * 4);
+    }
+
+    .btn-md,
+    .skip-link {
+        padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
+        font-size: var(--text-sm);
+        line-height: calc(var(--spacing) * 5);
+    }
+
+    .btn-lg {
+        padding: calc(var(--spacing) * 3) calc(var(--spacing) * 5);
+        font-size: var(--text-base);
+        line-height: calc(var(--spacing) * 6);
+    }
+
+    /* Square, and as tall as an md button unless `--btn-icon` says otherwise. */
+    .btn-icon {
+        width: var(--btn-icon, calc(var(--spacing) * 10.5));
+        height: var(--btn-icon, calc(var(--spacing) * 10.5));
+        padding: 0;
+    }
+
     /*
-     * Gated on a real pointer.
-     *
-     * A touch screen has no hover to leave, so a tapped button keeps these colours until something else is
-     * tapped — and on a button pressed over and over, like the Game of Life board's re-seed, that reads as a
-     * permanently brand-coloured control rather than as a hover. Tailwind's own `hover:` variant compiles to
-     * this same query, so gating it here is what brings the hand-written rule in line with the rest of the page.
+     * Hover is gated on a real pointer. A touch screen has no hover to leave, so a tapped button would keep these
+     * colours until something else is tapped, which on a button pressed over and over (the Game of Life re-seed,
+     * the arrow pad) reads as a stuck state. Tailwind's own `hover:` variant compiles to this same query.
      */
     @media (hover: hover) {
-        .control-button:hover:not(:disabled) {
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--action-hover);
+        }
+
+        .btn-outline:hover:not(:disabled) {
             border-color: var(--primary);
             background-color: color-mix(in srgb, var(--primary) 10%, transparent);
         }
     }
 
-    .control-button:disabled {
-        color: var(--ink-muted);
+    .btn-outline:active:not(:disabled) {
+        background-color: color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+
+    .btn:disabled {
         opacity: 0.5;
         cursor: not-allowed;
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .control-button {
+        .btn,
+        .skip-link {
             transition: none;
         }
     }
 
     /*
      * "Skip to main content". Visually hidden until it takes focus, then shown over the header's top-left
-     * corner so it is the first thing a keyboard user sees.
+     * corner so it is the first thing a keyboard user sees. Its look comes from the button rules above.
      */
     .skip-link {
         position: absolute;
         top: 0.75rem;
         left: 0.75rem;
         z-index: 60;
-
-        padding: 0.6rem 1rem;
-
-        border: 1px solid var(--primary);
-        border-radius: 0.6rem;
-        background-color: var(--panel);
-
-        color: var(--ink);
-        font-size: 0.875rem;
-        font-weight: 500;
 
         transform: translateY(-200%);
     }
@@ -411,6 +463,27 @@
         font-size: var(--text-cell);
 
         cursor: pointer;
+        transition:
+            color var(--duration-fade) var(--ease-standard),
+            border-color var(--duration-fade) var(--ease-standard),
+            background-color var(--duration-fade) var(--ease-standard),
+            box-shadow var(--duration-fade) var(--ease-standard);
+    }
+
+    /*
+     * Both demos' cells are buttons, so they share one hover: the border turns primary, nothing moves. A filled
+     * cell (a selected one, or a coloured edge in the Styling demo) keeps its fill; its own rules win here.
+     */
+    @media (hover: hover) {
+        .demo-cell:hover {
+            border-color: var(--primary);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .demo-cell {
+            transition: none;
+        }
     }
 
     /* Page gutter — 16px on phones, roomier once there is space. */

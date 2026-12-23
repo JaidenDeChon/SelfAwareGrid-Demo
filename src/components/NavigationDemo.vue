@@ -103,11 +103,15 @@ gridElement.addEventListener('keydown', (event) => {
     gridElement.children[next].focus();
 });`;
 
-const pad: { direction: Direction; label: string; glyph: string; area: string }[] = [
-    { direction: 'up', label: 'Move up', glyph: '↑', area: 'up' },
-    { direction: 'left', label: 'Move left', glyph: '←', area: 'left' },
-    { direction: 'right', label: 'Move right', glyph: '→', area: 'right' },
-    { direction: 'down', label: 'Move down', glyph: '↓', area: 'down' }
+/*
+ * One arrow icon, turned to face each direction. It is drawn in the page's icon style (24px box, 1.8 stroke, round
+ * caps) rather than as a text glyph, whose shape and size change with the font and platform.
+ */
+const pad: { direction: Direction; label: string; turn: number; area: string }[] = [
+    { direction: 'up', label: 'Move up', turn: 0, area: 'up' },
+    { direction: 'left', label: 'Move left', turn: 270, area: 'left' },
+    { direction: 'right', label: 'Move right', turn: 90, area: 'right' },
+    { direction: 'down', label: 'Move down', turn: 180, area: 'down' }
 ];
 </script>
 
@@ -168,7 +172,7 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
 
         <div class="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex flex-col items-start gap-3">
-                <button type="button" class="control-button" @click="focusFirstChild">Focus First Child</button>
+                <button type="button" class="btn btn-outline btn-md" @click="focusFirstChild">Focus First Child</button>
                 <p class="max-w-md text-sm leading-relaxed text-ink-muted">
                     Once you focus a cell, use the arrow keys on your keyboard (or the keypad here) to traverse
                     the grid in any direction.
@@ -182,11 +186,26 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
                     v-for="button in pad"
                     :key="button.direction"
                     type="button"
-                    class="pad-button"
+                    class="btn btn-outline btn-icon pad-button"
                     :style="{ gridArea: button.area }"
                     :aria-label="button.label"
                     @click="move(button.direction, false)"
-                >{{ button.glyph }}</button>
+                >
+                    <svg
+                        class="h-4 w-4"
+                        :style="{ transform: `rotate(${button.turn}deg)` }"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path d="M12 19V5M5 12l7-7 7 7" />
+                    </svg>
+                </button>
             </div>
         </div>
 
@@ -198,11 +217,6 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
 
 <style scoped>
 /* The grid and cell themselves are .demo-grid and .demo-cell in style.css, shared with the Styling demo. */
-.demo-cell {
-    transition:
-        background-color var(--duration-fade) var(--ease-standard),
-        color var(--duration-fade) var(--ease-standard);
-}
 
 /* A data attribute rather than a bound class, so Vue never overwrites the classnames SelfAwareGrid assigns. */
 .demo-cell[data-active] {
@@ -217,48 +231,12 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
     grid-template-areas:
         '.    up    .'
         'left down  right';
-    gap: 0.4rem;
+    gap: calc(var(--spacing) * 2);
     justify-content: start;
 }
 
+/* The pad's buttons are outline icon buttons (style.css), a little larger so they are easy to tap. */
 .pad-button {
-    width: 3rem;
-    height: 3rem;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid var(--line);
-    border-radius: var(--radius-xl);
-    background-color: var(--panel);
-
-    color: var(--ink);
-    font-size: 1.1rem;
-
-    /* Keep a tap on the pad from being read as a scroll gesture. */
-    touch-action: manipulation;
-    transition:
-        background-color var(--duration-fade) var(--ease-standard),
-        border-color var(--duration-fade) var(--ease-standard);
-}
-
-/* Same pointer gate as .control-button, and the pad is the control most likely to be tapped repeatedly. */
-@media (hover: hover) {
-    .pad-button:hover {
-        border-color: var(--primary);
-        background-color: color-mix(in srgb, var(--primary) 10%, transparent);
-    }
-}
-
-.pad-button:active {
-    background-color: color-mix(in srgb, var(--primary) 22%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .demo-cell,
-    .pad-button {
-        transition: none;
-    }
+    --btn-icon: 3rem;
 }
 </style>
