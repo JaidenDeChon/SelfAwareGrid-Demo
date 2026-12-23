@@ -61,7 +61,7 @@ const listId = useId();
             >
                 Contents
                 <svg
-                    class="h-4 w-4 transition-transform duration-150"
+                    class="h-4 w-4 transition-transform duration-move"
                     :class="open ? 'rotate-180' : ''"
                     viewBox="0 0 24 24"
                     fill="none"
@@ -85,12 +85,12 @@ const listId = useId();
                         hover ones rather than sitting underneath them.
                     -->
                     <a
-                        class="-ml-px block border-l py-0.5 text-sm transition-colors duration-150"
+                        class="-ml-px block border-l py-0.5 text-sm transition-colors duration-fade"
                         :class="[
                             indent[entry.depth],
                             active === entry.id
-                                ? 'border-brand-500 text-ink'
-                                : 'border-transparent text-ink-muted hover:border-brand-500/40 hover:text-ink/70'
+                                ? 'border-primary text-ink'
+                                : 'border-transparent text-ink-muted hover:border-primary/40 hover:text-ink/70'
                         ]"
                         :aria-current="active === entry.id ? 'location' : undefined"
                         :href="`#${entry.id}`"

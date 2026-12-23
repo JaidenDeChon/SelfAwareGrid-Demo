@@ -130,8 +130,8 @@ onBeforeUnmount(() => {
     <div ref="track" class="w-full">
 
         <div
-            class="relative rounded-2xl border border-line bg-panel shadow-sm transition-shadow duration-150"
-            :class="dragging ? 'shadow-lg ring-2 ring-brand-500/60' : ''"
+            class="relative rounded-2xl border border-line bg-panel shadow-sm transition-shadow duration-fade"
+            :class="dragging ? 'shadow-lg ring-2 ring-primary/60' : ''"
             :style="panelStyle"
         >
             <!-- The grid content. Padded on the right so nothing hides beneath the handle. -->
@@ -160,12 +160,12 @@ onBeforeUnmount(() => {
                 @keydown="onKeydown"
             >
                 <span
-                    class="flex h-20 w-5 items-center justify-center rounded-full border border-brand-500/40 bg-brand-500/10 transition-colors duration-150 group-hover:border-brand-500 group-hover:bg-brand-500/25"
-                    :class="dragging ? 'border-brand-500 bg-brand-500/15' : ''"
+                    class="flex h-20 w-5 items-center justify-center rounded-full border border-primary/40 bg-primary/10 transition-colors duration-fade group-hover:border-primary group-hover:bg-primary/25"
+                    :class="dragging ? 'border-primary bg-primary/15' : ''"
                 >
                     <span class="flex gap-[3px]" aria-hidden="true">
-                        <span class="h-7 w-px rounded bg-brand-500"></span>
-                        <span class="h-7 w-px rounded bg-brand-500"></span>
+                        <span class="h-7 w-px rounded bg-primary"></span>
+                        <span class="h-7 w-px rounded bg-primary"></span>
                     </span>
                 </span>
             </div>
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
         <div class="mt-3 flex items-center gap-3">
             <input
                 type="range"
-                class="h-9 min-w-0 flex-1 cursor-pointer accent-brand-500"
+                class="h-9 min-w-0 flex-1 cursor-pointer accent-primary"
                 :min="props.minWidth"
                 :max="Math.max(maxWidth, props.minWidth)"
                 :value="width"
@@ -185,7 +185,7 @@ onBeforeUnmount(() => {
             />
             <button
                 type="button"
-                class="shrink-0 rounded-lg border border-line bg-panel px-3 py-1.5 font-mono text-xs text-ink-muted transition-colors duration-150 hover:border-brand-500 hover:text-ink"
+                class="shrink-0 rounded-lg border border-line bg-panel px-3 py-1.5 font-mono text-xs text-ink-muted transition-colors duration-fade hover:border-primary hover:text-ink"
                 @click="setWidth(maxWidth)"
             >
                 {{ Math.round(width) }}px &middot; fit

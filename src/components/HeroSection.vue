@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue';
+import AppHeading from './AppHeading.vue';
 import InstallTabs from './InstallTabs.vue';
 import LifeBoard from './LifeBoard.vue';
 
@@ -36,13 +37,13 @@ const points = [
 
         <div class="shell py-16 sm:py-24 lg:py-28">
             <p class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 font-mono text-xs text-ink-muted">
-                <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
                 self-aware-grid
             </p>
 
-            <h1 class="mt-6 break-words font-display text-4xl font-normal leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-                Self<span class="text-brand-500">Aware</span>Grid
-            </h1>
+            <AppHeading :level="1" variant="title" class="mt-6 break-words">
+                Self<span class="text-primary">Aware</span>Grid
+            </AppHeading>
 
             <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">
                 SelfAwareGrid adds additional functionality to CSS grid, such as:
@@ -50,7 +51,7 @@ const points = [
 
             <ul class="mt-6 max-w-2xl space-y-4">
                 <li v-for="point in points" :key="point.rest" class="flex gap-3">
-                    <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true"></span>
+                    <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
                     <span class="text-base leading-relaxed text-ink-muted sm:text-lg">
                         <strong v-if="point.lead" class="font-semibold text-ink">{{ point.lead }}</strong>{{ point.rest }}
                     </span>
@@ -60,7 +61,7 @@ const points = [
             <div class="mt-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:gap-4">
                 <a
                     href="#examples"
-                    class="inline-flex shrink-0 items-center justify-center rounded-xl bg-action px-5 py-3 font-medium text-white transition-colors duration-150 hover:bg-action-hover"
+                    class="inline-flex shrink-0 items-center justify-center rounded-xl bg-action px-5 py-3 font-medium text-ink-on-action transition-colors duration-fade hover:bg-action-hover"
                 >Try the demo</a>
 
                 <div class="w-full sm:max-w-sm">
@@ -101,7 +102,8 @@ const points = [
  * The blurred version had to be re-rasterised every time the simulation underneath it drew a frame — a
  * 120px blur over a 736x448 box, sixty times a second — which both flickered in time with the loop and was
  * the single cause of every dropped frame on this page. A radial gradient is rasterised once and then only
- * composited, and at these radii it is indistinguishable from the blur it replaces.
+ * composited, and at these radii it is indistinguishable from the blur it replaces. Its strength per theme comes
+ * from the --glow-* tokens in style.css.
  */
 .hero-glow {
     position: absolute;
@@ -113,17 +115,8 @@ const points = [
 
     background: radial-gradient(
         closest-side,
-        color-mix(in srgb, var(--color-brand-500) 17%, transparent),
-        color-mix(in srgb, var(--color-brand-500) 7%, transparent) 55%,
-        transparent 100%
-    );
-}
-
-:global(.dark) .hero-glow {
-    background: radial-gradient(
-        closest-side,
-        color-mix(in srgb, var(--color-brand-500) 30%, transparent),
-        color-mix(in srgb, var(--color-brand-500) 12%, transparent) 55%,
+        color-mix(in srgb, var(--primary) var(--glow-core), transparent),
+        color-mix(in srgb, var(--primary) var(--glow-mid), transparent) 55%,
         transparent 100%
     );
 }
