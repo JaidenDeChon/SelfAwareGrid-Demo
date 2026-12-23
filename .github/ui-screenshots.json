@@ -10,9 +10,9 @@
     { "name": "dark", "color_scheme": "dark", "local_storage": { "sag-demo-theme": "dark" } },
     { "name": "light", "color_scheme": "light", "local_storage": { "sag-demo-theme": "light" } }
   ],
-  "mask": [".life-grid", "#life .tabular-nums"],
   "wait_ms": 1000,
   "routes": [
+    { "name": "Header", "path": "/", "selector": "header" },
     { "name": "Hero", "path": "/", "selector": "#top" },
     { "name": "Examples", "path": "/", "selector": "#examples" },
     { "name": "Navigation demo", "path": "/", "selector": "#navigation" },
@@ -22,7 +22,7 @@
     { "name": "Skip link focused", "path": "/", "viewports": ["desktop"], "full_page": false, "actions": [{ "press": "Tab" }] },
     {
       "name": "Styling demo, cell inspected", "path": "/", "selector": "#styling",
-      "actions": [{ "scroll_to": "#styling .cell" }, { "click": "#styling .cell" }]
+      "actions": [{ "scroll_to": "#styling button[aria-pressed]" }, { "click": "#styling button[aria-pressed]" }]
     },
     { "name": "Footer", "path": "/", "selector": "footer" }
   ]
