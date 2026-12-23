@@ -3,6 +3,10 @@ import { nextTick, ref, useId, useTemplateRef, watch } from 'vue';
 import ResizablePanel from './ResizablePanel.vue';
 import CodeBlock from './CodeBlock.vue';
 import StatChip from './StatChip.vue';
+import AppHeading from './AppHeading.vue';
+import DemoIntro from './DemoIntro.vue';
+import LeadText from './LeadText.vue';
+import CellCountControls from './CellCountControls.vue';
 import { useSelfAwareGrid } from '../composables/useSelfAwareGrid';
 import { initialCellCount } from '../cellCount';
 
@@ -110,16 +114,16 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
 <template>
     <section id="navigation" class="scroll-mt-20 py-14 sm:py-20">
 
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-text">01 &mdash; Navigation</p>
-        <h3 class="mt-3 font-display text-2xl font-extralight tracking-tight sm:text-3xl">Navigate a grid like a spreadsheet</h3>
-        <!-- The package author's own description of the problem, kept word for word. -->
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            There is no easy way to navigate a grid of focusable items the same way you would a spreadsheet. If you
-            want to traverse through a grid using anything other than your &ldquo;Tab&rdquo; key, such as arrow-keys
-            or anything else, or if you want to traverse vertically and not just horizontally, you&rsquo;re in for a
-            hard time setting that behavior up on your own. SelfAwareGrid helps with this process, providing an easy
-            way to make this behavior possible on a responsive grid.
-        </p>
+        <DemoIntro number="01" eyebrow="Navigation" title="Navigate a grid like a spreadsheet">
+            <!-- The package author's own description of the problem, kept word for word. -->
+            <LeadText>
+                There is no easy way to navigate a grid of focusable items the same way you would a spreadsheet. If you
+                want to traverse through a grid using anything other than your &ldquo;Tab&rdquo; key, such as arrow-keys
+                or anything else, or if you want to traverse vertically and not just horizontally, you&rsquo;re in for a
+                hard time setting that behavior up on your own. SelfAwareGrid helps with this process, providing an easy
+                way to make this behavior possible on a responsive grid.
+            </LeadText>
+        </DemoIntro>
 
         <div class="mt-8 flex flex-wrap gap-2 sm:gap-3">
             <StatChip label="Column count" :value="columnCount" />
@@ -127,28 +131,11 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
             <StatChip label="Focused child" :value="activeIndex" />
         </div>
 
-        <!--
-            Above the grid, not below it. Each added row pushes everything under the grid down by a row, so a
-            second tap at the same spot used to land on the width slider instead and snap the panel to its minimum.
-        -->
-        <div class="mt-4 flex flex-wrap items-center gap-3">
-            <button
-                type="button"
-                class="control-button"
-                :disabled="cellCount >= 72"
-                @click="cellCount = Math.min(72, cellCount + 1)"
-            >Add one</button>
-            <button
-                type="button"
-                class="control-button"
-                :disabled="cellCount <= 4"
-                @click="cellCount = Math.max(4, cellCount - 1)"
-            >Remove one</button>
-        </div>
+        <CellCountControls v-model="cellCount" />
 
-        <h4 :id="hintId" class="mt-8 font-display text-lg font-extralight tracking-tight">
+        <AppHeading :id="hintId" :level="4" variant="minor" class="mt-8">
             Focus a grid item, then traverse using arrow-keys!
-        </h4>
+        </AppHeading>
 
         <div class="mt-3">
             <ResizablePanel label="Resize the navigation demo grid" :initial-fraction="0.72">
@@ -159,7 +146,7 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
                 -->
                 <div
                     ref="gridElement"
-                    class="sag-grid"
+                    class="demo-grid"
                     role="group"
                     aria-label="Navigation demo grid"
                     :aria-describedby="hintId"
@@ -169,7 +156,7 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
                         v-for="index in cellCount"
                         :key="index"
                         type="button"
-                        class="cell"
+                        class="demo-cell"
                         :data-active="activeIndex === index - 1 || undefined"
                         :tabindex="activeIndex === index - 1 ? 0 : -1"
                         :aria-label="`Cell ${index - 1}`"
@@ -210,41 +197,19 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
 </template>
 
 <style scoped>
-.sag-grid {
-    --cell: 56px;
-
-    display: grid;
-    grid-template-columns: repeat(auto-fill, var(--cell));
-    column-gap: 12px;
-    row-gap: 12px;
-}
-
-.cell {
-    width: var(--cell);
-    height: var(--cell);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background-color: var(--raised);
-
-    color: var(--ink-muted);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-
-    cursor: pointer;
-    transition: background-color 150ms ease, color 150ms ease;
+/* The grid and cell themselves are .demo-grid and .demo-cell in style.css, shared with the Styling demo. */
+.demo-cell {
+    transition:
+        background-color var(--duration-fade) var(--ease-standard),
+        color var(--duration-fade) var(--ease-standard);
 }
 
 /* A data attribute rather than a bound class, so Vue never overwrites the classnames SelfAwareGrid assigns. */
-.cell[data-active] {
+.demo-cell[data-active] {
     border-color: transparent;
-    background: var(--color-brand-500);
+    background: var(--primary);
     color: var(--ink-on-brand);
-    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--color-brand-500);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
 }
 
 .arrow-pad {
@@ -265,7 +230,7 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
     justify-content: center;
 
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-xl);
     background-color: var(--panel);
 
     color: var(--ink);
@@ -273,23 +238,25 @@ const pad: { direction: Direction; label: string; glyph: string; area: string }[
 
     /* Keep a tap on the pad from being read as a scroll gesture. */
     touch-action: manipulation;
-    transition: background-color 150ms ease, border-color 150ms ease;
+    transition:
+        background-color var(--duration-fade) var(--ease-standard),
+        border-color var(--duration-fade) var(--ease-standard);
 }
 
 /* Same pointer gate as .control-button, and the pad is the control most likely to be tapped repeatedly. */
 @media (hover: hover) {
     .pad-button:hover {
-        border-color: var(--color-brand-500);
-        background-color: color-mix(in srgb, var(--color-brand-500) 10%, transparent);
+        border-color: var(--primary);
+        background-color: color-mix(in srgb, var(--primary) 10%, transparent);
     }
 }
 
 .pad-button:active {
-    background-color: color-mix(in srgb, var(--color-brand-500) 22%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cell,
+    .demo-cell,
     .pad-button {
         transition: none;
     }

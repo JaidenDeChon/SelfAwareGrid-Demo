@@ -3,6 +3,9 @@ import { useTemplateRef } from 'vue';
 import LifeBoard from './LifeBoard.vue';
 import CodeBlock from './CodeBlock.vue';
 import StatChip from './StatChip.vue';
+import AppHeading from './AppHeading.vue';
+import DemoIntro from './DemoIntro.vue';
+import LeadText from './LeadText.vue';
 // The sample below the board is a real file rather than a string, so it cannot quietly drift into
 // something that would not run. `src/snippets/` holds nothing else the app imports.
 import lifeSnippet from '../snippets/life.js?raw';
@@ -31,33 +34,32 @@ const rules = [
 <template>
     <section id="life" class="scroll-mt-20 py-14 sm:py-20">
 
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-text">02 &mdash; Game of Life</p>
-        <h3 class="mt-3 font-display text-2xl font-extralight tracking-tight sm:text-3xl">Conway&rsquo;s Game of Life</h3>
+        <DemoIntro number="02" eyebrow="Game of Life" title="Conway’s Game of Life">
+            <LeadText>
+                The demo below is Conway&rsquo;s Game of Life, powered by SelfAwareGrid&rsquo;s positional awareness
+                capabilities.
+            </LeadText>
 
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            The demo below is Conway&rsquo;s Game of Life, powered by SelfAwareGrid&rsquo;s positional awareness
-            capabilities.
-        </p>
+            <LeadText>
+                Devised by John H. Conway in 1970 and beloved in mathematics, Conway&rsquo;s Game of Life is a simple
+                cellular simulation. Despite its simple rules, it produces immense complexity based on its beginning
+                state entirely. Each cell must be aware of its surroundings in order to know what to do on the next
+                game loop, and the SelfAwareGrid makes exactly that possible.
+            </LeadText>
 
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            Devised by John H. Conway in 1970 and beloved in mathematics, Conway&rsquo;s Game of Life is a simple
-            cellular simulation. Despite its simple rules, it produces immense complexity based on its beginning
-            state entirely. Each cell must be aware of its surroundings in order to know what to do on the next
-            game loop, and the SelfAwareGrid makes exactly that possible.
-        </p>
+            <LeadText>
+                This version of the simulation has a small twist compared to the original. To prevent the board from
+                eventually reaching a state where no more progress will be made, if the board becomes too still,
+                shapes that naturally traverse the board (called &ldquo;gliders&rdquo;) will be dispersed randomly to
+                keep things moving.
+            </LeadText>
+        </DemoIntro>
 
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            This version of the simulation has a small twist compared to the original. To prevent the board from
-            eventually reaching a state where no more progress will be made, if the board becomes too still,
-            shapes that naturally traverse the board (called &ldquo;gliders&rdquo;) will be dispersed randomly to
-            keep things moving.
-        </p>
-
-        <h4 class="mt-8 font-display text-lg font-extralight tracking-tight">Rules:</h4>
+        <AppHeading :level="4" variant="minor" class="mt-8">Rules:</AppHeading>
 
         <ul class="mt-4 max-w-2xl space-y-3">
             <li v-for="rule in rules" :key="rule.name" class="flex gap-3">
-                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true"></span>
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
                 <span class="text-base leading-relaxed text-ink-muted">
                     <strong class="font-semibold text-ink">{{ rule.name }}:</strong> {{ rule.text }}
                 </span>
@@ -123,7 +125,7 @@ const rules = [
     height: clamp(18rem, 48vw, 26rem);
 
     border: 1px solid var(--line);
-    border-radius: 1rem;
+    border-radius: var(--radius-2xl);
     background-color: var(--panel);
 }
 </style>

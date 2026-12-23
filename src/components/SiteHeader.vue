@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import LogoMark from './LogoMark.vue';
 import { useTheme } from '../composables/useTheme';
+import { packageLinks } from '../links';
 
 const { theme, toggle } = useTheme();
 </script>
@@ -21,22 +22,17 @@ const { theme, toggle } = useTheme();
 
             <div class="flex shrink-0 items-center gap-2">
                 <a
-                    class="rounded-lg border border-line px-2.5 py-1.5 text-xs text-ink-muted transition-colors duration-150 hover:border-brand-500 hover:text-ink sm:px-3 sm:text-sm"
-                    href="https://github.com/JaidenDeChon/SelfAwareGrid"
+                    v-for="link in packageLinks"
+                    :key="link.label"
+                    class="rounded-lg border border-line px-2.5 py-1.5 text-xs text-ink-muted transition-colors duration-fade hover:border-primary hover:text-ink sm:px-3 sm:text-sm"
+                    :href="link.href"
                     target="_blank"
                     rel="noreferrer"
-                >GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-
-                <a
-                    class="rounded-lg border border-line px-2.5 py-1.5 text-xs text-ink-muted transition-colors duration-150 hover:border-brand-500 hover:text-ink sm:px-3 sm:text-sm"
-                    href="https://www.npmjs.com/package/self-aware-grid"
-                    target="_blank"
-                    rel="noreferrer"
-                >npm<span class="sr-only"> (opens in a new tab)</span></a>
+                >{{ link.label }}<span class="sr-only"> (opens in a new tab)</span></a>
 
                 <button
                     type="button"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors duration-150 hover:border-brand-500 hover:text-ink"
+                    class="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors duration-fade hover:border-primary hover:text-ink"
                     :aria-label="`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`"
                     @click="toggle"
                 >

@@ -11,6 +11,27 @@
        synthesise one, which looks wrong at display sizes. */
     --font-display: 'Idiqlat', ui-serif, Georgia, serif;
 
+    /*
+     * The few values the type roles need that Tailwind's scale has no step for. Each is used deliberately, so it
+     * is named here rather than written as an arbitrary value at the call site. See docs/design/design-system.md.
+     */
+    --text-code: 0.8rem;       /* code blocks: between text-xs and text-sm, where monospace reads best */
+    --text-cell: 0.7rem;       /* the index printed inside a 56px demo cell */
+    --leading-display: 1.05;   /* the hero title */
+    --tracking-eyebrow: 0.2em; /* the mono eyebrow above each demo */
+
+    /* Controls and demo cells share one corner, between rounded-lg and rounded-xl. */
+    --radius-control: 0.625rem;
+
+    /*
+     * Motion. Things that move travel for about 300ms; colour changes, fades and anything else where nothing
+     * moves take about 100ms. UI transitions use these and nothing else.
+     */
+    --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-enter: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --default-transition-duration: 100ms;
+    --default-transition-timing-function: var(--ease-standard);
+
     /* Brand blue, built around #007BFF — the blue from the jaiden.dev logo. */
     --color-brand-50: hsl(211 100% 97%);
     --color-brand-100: hsl(211 100% 93%);
@@ -31,7 +52,10 @@
     --color-accent-600: hsl(51 100% 40%);
 }
 
-/* Semantic surfaces, redefined per theme below. */
+/*
+ * Semantic colours, redefined per theme below. Components use these and never the brand or accent palettes
+ * directly, so a theme value (for contrast, say) changes in one place.
+ */
 @theme inline {
     --color-surface: var(--surface);
     --color-panel: var(--panel);
@@ -40,10 +64,26 @@
     --color-ink: var(--ink);
     --color-ink-muted: var(--ink-muted);
 
-    /* Colour roles for accessibility; see docs/development/accessibility.md, "Colour and contrast". */
+    /* Colour roles; see docs/development/accessibility.md, "Colour and contrast", and docs/design/design-system.md. */
+    --color-primary: var(--primary);
     --color-brand-text: var(--brand-text);
     --color-action: var(--action);
     --color-action-hover: var(--action-hover);
+    --color-ink-on-action: var(--ink-on-action);
+    --color-ink-on-brand: var(--ink-on-brand);
+    --color-accent: var(--accent);
+    --color-ink-on-fill: var(--ink-on-fill);
+}
+
+/* Durations as tokens, for Tailwind's transition utilities: `transition-colors duration-fade`. */
+@utility duration-fade {
+    --tw-duration: var(--duration-fade);
+    transition-duration: var(--duration-fade);
+}
+
+@utility duration-move {
+    --tw-duration: var(--duration-move);
+    transition-duration: var(--duration-move);
 }
 
 :root {
@@ -56,18 +96,31 @@
 
     /*
      * Colour roles. Every colour that carries text or a control's state goes through one of these, so contrast
-     * is fixed in one place per theme rather than in each component (docs/development/accessibility.md).
-     *   brand-text   brand-coloured text at body sizes: eyebrows, readouts, the selected install tab, links
-     *   action       the filled call-to-action button, which carries white text
-     *   ink-on-fill  dark text on the demos' bright cells (gold, and the blue-to-gold corners). It is the same
-     *                in both themes, because the cells themselves are
-     *   ink-on-brand text on the demos' brand-blue cells
+     * is fixed in one place per theme rather than in each component. The accessibility standard
+     * (docs/development/accessibility.md) owns the values; the design standard (docs/design/design-system.md)
+     * owns the names and where each one is used.
+     *   primary       blue fills, borders, rings, bullets and tints
+     *   brand-text    brand-coloured text at body sizes: eyebrows, readouts, the selected install tab, links
+     *   action        the filled call-to-action button; action-hover is its hover
+     *   ink-on-action text on the action button (white)
+     *   ink-on-fill   dark text on the demos' bright cells (gold, and the blue-to-gold corners). It is the same
+     *                 in both themes, because the cells themselves are
+     *   ink-on-brand  text on the demos' brand-blue cells
+     *   accent        the gold fill of the Styling demo's edge cells
+     *   focus-ring    the global focus outline
      */
+    --primary: var(--color-brand-500);
     --brand-text: var(--color-brand-700);
     --action: var(--color-brand-600);
     --action-hover: var(--color-brand-700);
+    --ink-on-action: hsl(0 0% 100%);
     --ink-on-fill: hsl(222 47% 11%);
     --ink-on-brand: var(--ink-on-fill);
+    --accent: var(--color-accent-500);
+    --focus-ring: var(--primary);
+
+    --duration-move: 300ms;
+    --duration-fade: 100ms;
 
     /*
      * Syntax palette. Every hue is derived from one of the two brand hues: blue (211) and gold (51).
@@ -88,9 +141,12 @@
     --code-comment: hsl(215 16% 45%);
     --code-punctuation: hsl(215 16% 40%);
 
-    /* Split into channels and an alpha so a board can dim itself by overriding one of them. */
-    --life-alive-rgb: 0 123 255;
+    /* How strongly a living cell is drawn. A board can dim or strengthen itself by overriding this alone. */
     --life-alive-alpha: 0.18;
+
+    /* The hero's glow, at its centre and halfway out. */
+    --glow-core: 17%;
+    --glow-mid: 7%;
 }
 
 .dark {
@@ -113,8 +169,10 @@
     --code-comment: hsl(215 16% 55%);
     --code-punctuation: hsl(215 18% 62%);
 
-    --life-alive-rgb: 0 123 255;
     --life-alive-alpha: 0.26;
+
+    --glow-core: 30%;
+    --glow-mid: 12%;
 }
 
 @layer base {
@@ -147,7 +205,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-brand-500);
+        outline: 2px solid var(--focus-ring);
         outline-offset: 2px;
     }
 
@@ -173,7 +231,7 @@
      * background, blurred properly, which is why the effect looked inconsistent.
      */
     #app {
-        animation: page-fade-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+        animation: page-fade-in var(--duration-move) var(--ease-enter) backwards;
     }
 
     @keyframes page-fade-in {
@@ -254,17 +312,19 @@
 @layer components {
     /* The demo sections' shared control: "Add one", "Remove one", "Start over with a random seed". */
     .control-button {
-        padding: 0.6rem 1rem;
+        padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
 
         border: 1px solid var(--line);
-        border-radius: 0.6rem;
+        border-radius: var(--radius-control);
         background-color: var(--panel);
 
         color: var(--ink);
-        font-size: 0.875rem;
-        font-weight: 500;
+        font-size: var(--text-sm);
+        font-weight: var(--font-weight-medium);
 
-        transition: border-color 150ms ease, background-color 150ms ease;
+        transition:
+            border-color var(--duration-fade) var(--ease-standard),
+            background-color var(--duration-fade) var(--ease-standard);
     }
 
     /*
@@ -277,8 +337,8 @@
      */
     @media (hover: hover) {
         .control-button:hover:not(:disabled) {
-            border-color: var(--color-brand-500);
-            background-color: color-mix(in srgb, var(--color-brand-500) 10%, transparent);
+            border-color: var(--primary);
+            background-color: color-mix(in srgb, var(--primary) 10%, transparent);
         }
     }
 
@@ -306,7 +366,7 @@
 
         padding: 0.6rem 1rem;
 
-        border: 1px solid var(--color-brand-500);
+        border: 1px solid var(--primary);
         border-radius: 0.6rem;
         background-color: var(--panel);
 
@@ -319,6 +379,38 @@
 
     .skip-link:focus {
         transform: none;
+    }
+
+    /*
+     * The grid the Navigation and Styling demos are built on: fixed 56px cells, so SelfAwareGrid has a real
+     * reflow to measure. Each demo adds only its own states on top.
+     */
+    .demo-grid {
+        --cell: 56px;
+
+        display: grid;
+        grid-template-columns: repeat(auto-fill, var(--cell));
+        column-gap: calc(var(--spacing) * 3);
+        row-gap: calc(var(--spacing) * 3);
+    }
+
+    .demo-cell {
+        width: var(--cell);
+        height: var(--cell);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid var(--line);
+        border-radius: var(--radius-control);
+        background-color: var(--raised);
+
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-cell);
+
+        cursor: pointer;
     }
 
     /* Page gutter — 16px on phones, roomier once there is space. */
