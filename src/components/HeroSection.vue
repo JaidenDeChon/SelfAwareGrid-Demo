@@ -61,7 +61,7 @@ const points = [
             <div class="mt-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:gap-4">
                 <a
                     href="#examples"
-                    class="inline-flex shrink-0 items-center justify-center rounded-xl bg-action px-5 py-3 font-medium text-ink-on-action transition-colors duration-fade hover:bg-action-hover"
+                    class="btn btn-primary btn-lg shrink-0"
                 >Try the demo</a>
 
                 <div class="w-full sm:max-w-sm">
@@ -75,7 +75,7 @@ const points = [
                 With reduced motion asked for, the board starts paused and this reads "Play".
             -->
             <div class="mt-10 flex sm:justify-end">
-                <button type="button" class="control-button text-xs" @click="backdrop?.toggle()">
+                <button type="button" class="btn btn-outline btn-sm" @click="backdrop?.toggle()">
                     {{ backdrop?.running ? 'Pause background animation' : 'Play background animation' }}
                 </button>
             </div>

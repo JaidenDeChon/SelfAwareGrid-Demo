@@ -84,12 +84,12 @@ const rules = [
             <div class="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto sm:gap-3">
                 <button
                     type="button"
-                    class="control-button flex-1 sm:flex-none"
+                    class="btn btn-outline btn-md flex-1 sm:flex-none"
                     @click="board?.toggle()"
                 >{{ board?.running ? 'Pause' : 'Play' }}<span class="sr-only"> the Game of Life board</span></button>
                 <button
                     type="button"
-                    class="control-button flex-1 sm:flex-none"
+                    class="btn btn-outline btn-md flex-1 sm:flex-none"
                     @click="board?.reseed()"
                 >Start over with a random seed</button>
             </div>
@@ -125,7 +125,7 @@ const rules = [
     height: clamp(18rem, 48vw, 26rem);
 
     border: 1px solid var(--line);
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-panel);
     background-color: var(--panel);
 }
 </style>

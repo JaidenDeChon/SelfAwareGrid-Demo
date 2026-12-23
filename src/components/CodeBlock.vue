@@ -54,7 +54,7 @@ const { copied, copy } = useCopy();
 </script>
 
 <template>
-    <div class="w-full min-w-0 overflow-hidden rounded-xl border border-line bg-raised">
+    <div class="w-full min-w-0 overflow-hidden rounded-panel border border-line bg-raised">
 
         <!-- The copy button lives in its own row rather than floating over the code, which would sit on top of
              long lines once the block scrolls sideways on a phone. -->
@@ -63,7 +63,7 @@ const { copied, copy } = useCopy();
             <!-- Described by the header, so each of the page's many "copy" buttons says which code it copies. -->
             <button
                 type="button"
-                class="mt-px shrink-0 rounded-md border border-line bg-panel px-2.5 py-1 font-mono text-xs text-ink-muted transition-colors duration-fade hover:border-primary hover:text-ink"
+                class="btn btn-outline btn-sm mt-px shrink-0 font-mono"
                 :aria-describedby="labelId"
                 @click="copy(code)"
             >{{ copied ? 'copied' : 'copy' }}</button>

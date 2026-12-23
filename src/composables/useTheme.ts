@@ -10,6 +10,17 @@ function apply (next: Theme): void {
     theme.value = next;
     document.documentElement.classList.toggle('dark', next === 'dark');
     document.documentElement.style.colorScheme = next;
+    matchToolbar();
+}
+
+/**
+ * Paints the browser's own toolbar (on phones, and Safari's tab bar) in the page's background colour, so it
+ * follows the theme instead of staying near-black. The colour is read from `--surface`, the one place it is set.
+ */
+function matchToolbar (): void {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const surface = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
+    if (meta && surface) meta.content = surface;
 }
 
 /**

@@ -135,7 +135,7 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
         <p class="sr-only" aria-live="polite">{{ announcement }}</p>
 
         <!-- Inspector -->
-        <div class="mt-5 rounded-2xl border border-line bg-panel p-4 sm:p-5">
+        <div class="mt-5 rounded-panel border border-line bg-panel p-4 sm:p-5">
             <p v-if="!selection" class="font-mono text-sm text-ink-muted">
                 No cell selected. Tap one above to read its position straight off the API.
             </p>
@@ -155,7 +155,7 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
                     <div
                         v-for="item in booleans"
                         :key="item.name"
-                        class="rounded-lg border px-3 py-2 font-mono text-xs transition-colors duration-fade"
+                        class="rounded-control border px-3 py-2 font-mono text-xs transition-colors duration-fade"
                         :class="item.value
                             ? 'border-primary/60 bg-primary/10 text-ink'
                             : 'border-line bg-raised text-ink-muted'"
@@ -175,16 +175,10 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
 </template>
 
 <style scoped>
-/* The grid and cell themselves are .demo-grid and .demo-cell in style.css, shared with the Navigation demo. */
-.demo-cell {
-    transition:
-        transform var(--duration-move) var(--ease-standard),
-        box-shadow var(--duration-fade) var(--ease-standard);
-}
-
-.demo-cell:hover {
-    transform: translateY(-1px);
-}
+/*
+ * The grid and cell themselves, including their hover, are .demo-grid and .demo-cell in style.css, shared with the
+ * Navigation demo.
+ */
 
 /*
  * Keyed off `aria-pressed` rather than a bound class. SelfAwareGrid writes its classnames straight onto these
@@ -235,13 +229,4 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
     color: var(--ink-on-fill);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .demo-cell {
-        transition: none;
-    }
-
-    .demo-cell:hover {
-        transform: none;
-    }
-}
 </style>

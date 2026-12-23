@@ -73,8 +73,8 @@ accessibility standard wins and this table follows it.
 
 Translucent primary for states, by Tailwind's opacity modifier (`bg-primary/10`) or `color-mix()` in hand-written
 CSS. Steps in use: **10** hover wash, **15** selected (active tab, dragging handle), **25** strong hover
-(resize handle), **40** subtle border (handle, contents hover), **60** selected border and drag ring. Two
-outliers remain, 14% and 22%: see D6.
+(resize handle) and pressed buttons, **40** subtle border (handle, contents hover), **60** selected border and
+drag ring. Use only these steps.
 
 ### Code and data colours
 
@@ -106,13 +106,15 @@ renders standalone; change it when the tokens it copies change.
 |---|---|---|
 | `title` | display, 4xl → sm 6xl → lg 7xl, 400, `leading-display` (1.05), tight | Hero title |
 | `section` | display, 3xl → sm 4xl, 200, tight | "Examples", "Documentation" |
-| `subsection` | display, 2xl → sm 3xl, 200, tight | Each demo's title |
-| `small` | display, xl, 200, tight | "Installation" |
+| `subsection` | display, 2xl → sm 3xl, 200, tight | Each demo's title, "Installation", the README's top-level headings |
+| `small` | display, xl, 200, tight | The README's second-level headings |
 | `minor` | display, lg, 200, tight | "Rules:", "Resize me!", the Navigation prompt |
 
 README headings arrive as HTML, one level down from the README's own (its `##` renders as h3 and `###` as
 h4, so the outline sits under "Documentation"; see `docs.ts`). They are styled in `DocsSection.vue` from the same
-tokens: h3 at `text-2xl`, h4 at `text-xl`, weight 200. They do not yet match a role exactly (D4).
+tokens to match the roles exactly: h3 takes `subsection`, h4 takes `small`. Keep the two files in step. Each
+heading level is clearly smaller than the one above it: `section` (3xl → 4xl), `subsection` (2xl → 3xl), `small`
+(xl), `minor` (lg). A new heading picks the role of its level; it never sits at the size of the level above.
 
 **Text roles:**
 
@@ -145,16 +147,16 @@ tokens: h3 at `text-2xl`, h4 at `text-xl`, weight 200. They do not yet match a r
 
 ## 6. Radius, elevation, layers, borders
 
+Three corners, set in `@theme`:
+
 | Radius | Value | Use |
 |---|---|---|
-| `rounded-full` | pill | Badges, dots, the resize handle |
-| `rounded-md` | 0.375rem | Copy buttons, install tabs |
-| `rounded-lg` | 0.5rem | Header buttons, width "fit" button, inspector flags, logo in header |
-| `rounded-control` | 0.625rem | `.control-button`, demo cells |
-| `rounded-xl` | 0.75rem | Code blocks, install box, stat chips, hero button, arrow pad |
-| `rounded-2xl` | 1rem | Panels: resizable panel, inspector, Life board |
+| `rounded-control` | 0.5rem (8px) | Every control and cell: buttons, tabs, demo cells, inspector flags |
+| `rounded-panel` | 1rem | Panels and surfaces: resizable panel, inspector, Life board, code blocks, install box, stat chips |
+| `rounded-full` | pill | Chips and pills: the hero badge, bullets, dots, the resize handle's grip |
 
-The button radii are four different steps today; D1 and D2 propose one.
+Controls stay at a modest 8px: rounder than a sharp desktop control, never a pill. Two corners are outside the
+scale on purpose: inline code in the README (0.3rem, sized to the text it sits in) and the logo artwork.
 
 - **Elevation:** flat by default. `shadow-sm` on the resizable panel, `shadow-lg` while it is dragged. Selection
   rings are a two-layer `box-shadow` (2px `surface` gap, then 2px `primary`).
@@ -187,8 +189,9 @@ Rules:
 - Inline SVG, 24×24 viewBox, `stroke="currentColor"`, `stroke-width="1.8"`, round caps and joins, no fill.
   Size `h-4 w-4` in controls. Icons take the text colour of their control.
 - Decorative icons get `aria-hidden="true"`; an icon-only button carries an `aria-label`.
-- No icon library: the page needs three icons (sun, moon, chevron). Add a fourth as inline SVG in the same style.
-- The arrow pad uses text glyphs (↑ ← → ↓) at 1.1rem: D5.
+- No icon library: the page needs four icons (sun, moon, chevron, arrow). Add another as inline SVG in the same
+  style. The arrow pad draws one arrow and rotates it for each direction.
+- Never use a text glyph (↑, ×, ✓) as an icon: its shape and size change with the font and platform.
 
 ## 9. Components
 
@@ -206,25 +209,31 @@ Rules:
 | `InstallTabs.vue` | Package-manager tabs over a copyable install command |
 | `LifeBoard.vue` | The Game of Life board (hero backdrop and demo) |
 | `.demo-grid`, `.demo-cell` | The 56px grid and cell both grid demos build on; demos add only their states |
-| `.control-button` | The outline button for demo actions |
+| `.btn` family | Every button: `btn` plus one look and one size (below) |
 | `.shell` | Page gutter and max width |
 | `useCopy()` | Copy-to-clipboard with the shared 1.6s "copied" confirmation |
 | `src/links.ts` | The package's GitHub and npm links, for header and footer |
 
-**Buttons today:**
+**Buttons** are one family in `style.css`: `btn`, one look, one size. All share `rounded-control`, medium weight,
+fade transitions and a pointer-gated hover.
 
-| Role | Where | Look |
+| Class | Look or size | Used for |
 |---|---|---|
-| Primary | "Try the demo" (one per page) | `bg-action text-ink-on-action`, `rounded-xl`, `px-5 py-3`, hover `action-hover` |
-| Demo action | `.control-button` | panel, `line` border, sm medium, hover `primary` border and 10% wash |
-| Header link / toggle | Header | transparent, `line` border, xs → sm, hover `primary` border and `ink` text |
-| Small mono | Copy, "fit" | panel, `line` border, mono xs, hover `primary` border and `ink` text |
-| Arrow pad | Navigation | 3rem square, panel, hover `primary` border and 10% wash, pressed 22% wash |
+| `btn-primary` | `action` fill, `ink-on-action` text, hover `action-hover` | "Try the demo" (one per page) |
+| `btn-outline` | `panel` fill, `line` border, `ink` text; hover `primary` border and 10% wash; pressed 25% wash | Every other button |
+| `btn-sm` | xs, 30px tall | Copy, "fit", the hero's pause (copy and fit add `font-mono`) |
+| `btn-md` | sm, 42px tall | Demo actions, header links, the skip link |
+| `btn-lg` | base, 50px tall | The call to action |
+| `btn-icon` | square, as tall as `md`; `--btn-icon` sets another side | Theme toggle; arrow pad at 3rem |
 
-Rules that already hold: one solid primary button per view; every interactive hover is gated on a real pointer
+The skip link joins the `btn-outline btn-md` selectors in `style.css`, so its markup stays the accessibility
+standard's.
+
+Rules: one solid primary button per view; every interactive hover is gated on a real pointer
 (`@media (hover: hover)`, which Tailwind's `hover:` already does); the selected state of a demo cell is driven by a
-data or ARIA attribute, never a bound class, because SelfAwareGrid writes its own classnames onto the cells.
-D1 proposes one outline button for the last four rows.
+data or ARIA attribute, never a bound class, because SelfAwareGrid writes its own classnames onto the cells. Both
+demos' cells share one hover in `.demo-cell`: the border turns `primary` and nothing moves; a filled cell keeps
+its fill.
 
 **Not yet shared:** the bullet list (hero points, Life rules) is written twice; make it a component if a third
 appears.
@@ -238,35 +247,25 @@ appears.
   to section 3. Never use a palette step in a component.
 - **Adding a size or value Tailwind lacks:** name it in `@theme` with a comment, add it to the relevant table.
 - **Scoped CSS** references the plain custom properties (`var(--primary)`, `var(--line)`) and Tailwind's theme
-  variables (`var(--text-sm)`, `var(--radius-xl)`, `var(--spacing)`).
+  variables (`var(--text-sm)`, `var(--radius-panel)`, `var(--spacing)`).
 - **Not allowed** in components and pages: hex, `rgb()` or `hsl()` literals (except fixed artwork); palette
   classes (`bg-brand-500`, `text-white`); arbitrary values; `dark:` or `:global(.dark)` patches; static inline
   styles; raw `150ms`-style durations.
 
-## 11. Decisions for Jaiden
+## 11. Decisions
 
-Each is a visible change, so none is applied yet. Recommendations first.
+Jaiden decided D1 to D7 on 2026-12-23. All seven are applied and the sections above describe the result.
 
-- **D1. One outline button.** Today four outline looks (table in section 9) with four radii and two hover styles.
-  *Recommend* a `.btn` family in `style.css`: `primary` (the hero button), `outline` (panel background, `line`
-  border, hover `primary` border plus 10% wash) in sizes `sm` (mono xs: copy, fit), `md` (demo actions, header
-  links) and `icon` (theme toggle, arrow pad), all `rounded-control`. The skip link (accessibility standard)
-  writes the outline button's padding and radius out by hand; *recommend* it uses the `outline` class too.
-- **D2. Corner scale.** *Recommend* four steps: `rounded-control` for every control and cell, `rounded-xl` for
-  code blocks, chips and the install box, `rounded-2xl` for panels, `rounded-full` for pills. Copy buttons, tabs,
-  header buttons, "fit" and the inspector flags move to `rounded-control`; the arrow pad from 0.75rem to it too.
-- **D3. Demo cell hover.** Styling demo cells lift 1px on hover; Navigation cells don't react. *Recommend* the
-  same hover on both: the border turns `primary`, no lift.
-- **D4. README headings.** They render at fixed `2xl`/`xl` with slightly different letter-spacing, while the demo
-  titles beside them in the contents rail are `2xl → 3xl`. "Installation" (`xl`) sits beside "Usage" (`2xl`).
-  *Recommend* the README's h3 and "Installation" use `subsection`, its h4 uses `small`.
-- **D5. Arrow pad icons.** *Recommend* SVG arrows in the icon style (section 8) instead of text glyphs, which
-  render differently per font and platform.
-- **D6. Tint steps.** *Recommend* snapping the two outliers to the scale: the install box's 14% hover ring to 15%,
-  the arrow pad's 22% pressed wash to 25%.
-- **D7. Browser toolbar colour.** `<meta name="theme-color">` is a fixed `#0a0a0b`, close to the dark surface
-  (`#0a0d14`) and dark even in the light theme. *Recommend* the theme toggle and first-paint script set it to the
-  current `surface` value.
+- **D1. One button family:** yes. `.btn` with `primary`/`outline` looks and `sm`/`md`/`lg`/`icon` sizes, one
+  corner; the skip link uses it (section 9). `lg` keeps the call to action at its own size.
+- **D2. Corners:** three steps. Controls and cells get a fine corner, kept at 8px ("not too fine"); panels and
+  surfaces a softer one; chips stay fully round (section 6).
+- **D3. Demo cell hover:** the same on both demos, since both are clickable: border turns `primary`, no lift.
+- **D4. README headings:** on the heading roles, each level clearly smaller than the one above (section 4).
+- **D5. Arrow pad:** SVG arrows in the icon style (section 8).
+- **D6. Tints:** consistent. The 14% ring is 15%, the 22% pressed wash is 25% (section 3).
+- **D7. Browser toolbar colour:** follows the theme. `useTheme` copies the current `--surface` into
+  `<meta name="theme-color">` on load and on every toggle.
 
 ## 12. Change summary
 
@@ -278,5 +277,7 @@ What this standard changed in code (2026-12-22):
 - Added named values for the off-scale sizes in use (`text-code`, `--text-cell`, `leading-display`,
   `tracking-eyebrow`, `rounded-control`) and the motion tokens; applied the 300ms / 100ms motion rule.
 - Replaced the hero glow's dark-mode override and the Life board's duplicate `rgb` channels with per-theme tokens.
+- Applied D1 to D7 (2026-12-23): the button family, three corners, one cell hover, README headings on the
+  roles, SVG arrows, tints on the scale, and a toolbar colour that follows the theme.
 - Shared what was written two to five times: `AppHeading`, `DemoIntro`, `LeadText`, `CellCountControls`,
   `.demo-grid`/`.demo-cell`, `useCopy`, `links.ts`.

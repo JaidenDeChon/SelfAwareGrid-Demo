@@ -55,7 +55,7 @@ const { copied, copy } = useCopy();
     <div class="w-full min-w-0">
 
         <div
-            class="flex flex-wrap items-center gap-1 rounded-t-xl border border-b-0 border-line bg-raised px-3 py-2"
+            class="flex flex-wrap items-center gap-1 rounded-t-panel border border-b-0 border-line bg-raised px-3 py-2"
             role="tablist"
             aria-label="Package manager"
         >
@@ -72,7 +72,7 @@ const { copied, copy } = useCopy();
                 :aria-selected="active === manager.id"
                 :aria-controls="panelId"
                 :tabindex="active === manager.id ? 0 : -1"
-                class="rounded-md border px-2 py-1 font-mono text-xs transition-colors duration-fade"
+                class="rounded-control border px-2 py-1 font-mono text-xs transition-colors duration-fade"
                 :class="active === manager.id
                     ? 'border-primary bg-primary/15 text-brand-text'
                     : 'border-transparent text-ink-muted hover:text-ink'"
@@ -85,7 +85,7 @@ const { copied, copy } = useCopy();
             <!-- Square top corners, since the header sits directly on this border. -->
             <button
                 type="button"
-                class="install-command flex w-full items-center justify-between gap-4 rounded-b-xl border border-line bg-raised px-4 py-3 text-left font-mono text-sm text-ink"
+                class="install-command flex w-full items-center justify-between gap-4 rounded-b-panel border border-line bg-raised px-4 py-3 text-left font-mono text-sm text-ink"
                 :aria-label="`Copy: ${command}`"
                 @click="copy(command)"
             >
@@ -115,7 +115,7 @@ const { copied, copy } = useCopy();
 .install-command:hover,
 .install-command:focus-visible {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
 }
 
 .install-command:hover .copy-hint,
