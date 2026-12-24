@@ -31,7 +31,7 @@ const rules = [
 <template>
     <section id="life" class="scroll-mt-20 py-14 sm:py-20">
 
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-500">02 &mdash; Game of Life</p>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-text">02 &mdash; Game of Life</p>
         <h3 class="mt-3 font-display text-2xl font-extralight tracking-tight sm:text-3xl">Conway&rsquo;s Game of Life</h3>
 
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -75,11 +75,22 @@ const rules = [
             <StatChip label="Row count" :value="board?.rowCount ?? 0" />
             <StatChip label="Population" :value="board?.population ?? 0" />
 
-            <button
-                type="button"
-                class="control-button w-full sm:ml-auto sm:w-auto"
-                @click="board?.reseed()"
-            >Start over with a random seed</button>
+            <!--
+                The board runs until the page closes, so it can be paused (WCAG 2.2 SC 2.2.2). With reduced
+                motion asked for it starts paused, and this is how the reader starts it.
+            -->
+            <div class="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto sm:gap-3">
+                <button
+                    type="button"
+                    class="control-button flex-1 sm:flex-none"
+                    @click="board?.toggle()"
+                >{{ board?.running ? 'Pause' : 'Play' }}<span class="sr-only"> the Game of Life board</span></button>
+                <button
+                    type="button"
+                    class="control-button flex-1 sm:flex-none"
+                    @click="board?.reseed()"
+                >Start over with a random seed</button>
+            </div>
         </div>
 
         <div class="mt-5">

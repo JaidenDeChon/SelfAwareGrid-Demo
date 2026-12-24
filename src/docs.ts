@@ -66,11 +66,26 @@ const parsed = new DOMParser().parseFromString(rendered, 'text/html');
 sanitizeChildren(parsed.body);
 const headings: DocsHeading[] = [];
 
-parsed.body.querySelectorAll('h2, h3').forEach((element) => {
+/*
+ * On this page the README sits inside the "Documentation" section, which is itself an h2. Its own ## and ###
+ * headings therefore render one level down, as h3 and h4, so the outline a screen reader lists matches the
+ * page (WCAG 2.2 SC 1.3.1). `depth` keeps the README's own level; the contents rail adds the one level itself.
+ */
+function demote (element: Element, tag: 'h3' | 'h4'): Element {
+    const replacement = parsed.createElement(tag);
+    for (const attribute of Array.from(element.attributes)) replacement.setAttribute(attribute.name, attribute.value);
+    while (element.firstChild) replacement.appendChild(element.firstChild);
+    element.replaceWith(replacement);
+    return replacement;
+}
+
+parsed.body.querySelectorAll('h2, h3').forEach((original) => {
+    const depth = original.tagName === 'H3' ? 3 : 2;
+    const element = demote(original, depth === 3 ? 'h4' : 'h3');
     const text = element.textContent ?? '';
     const id = slugify(text);
     element.id = id;
-    headings.push({ id, text, depth: element.tagName === 'H3' ? 3 : 2 });
+    headings.push({ id, text, depth });
 });
 
 // Split the document into prose and code, so the code can be rendered by the same component (and so get the

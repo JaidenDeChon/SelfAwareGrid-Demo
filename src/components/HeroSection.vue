@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { useTemplateRef } from 'vue';
 import InstallTabs from './InstallTabs.vue';
 import LifeBoard from './LifeBoard.vue';
+
+const backdrop = useTemplateRef<InstanceType<typeof LifeBoard>>('backdrop');
 
 /*
  * Both bullet points are the package README's own wording, kept verbatim.
@@ -27,7 +30,7 @@ const points = [
             cell neighbours which. Same 56px squares and the same fade as the static grid it replaces.
         -->
         <div class="pointer-events-none absolute inset-0 -z-10">
-            <LifeBoard class="hero-life" />
+            <LifeBoard ref="backdrop" class="hero-life" />
             <div class="hero-glow"></div>
         </div>
 
@@ -57,12 +60,23 @@ const points = [
             <div class="mt-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:gap-4">
                 <a
                     href="#examples"
-                    class="inline-flex shrink-0 items-center justify-center rounded-xl bg-brand-500 px-5 py-3 font-medium text-white transition-colors duration-150 hover:bg-brand-600"
+                    class="inline-flex shrink-0 items-center justify-center rounded-xl bg-action px-5 py-3 font-medium text-white transition-colors duration-150 hover:bg-action-hover"
                 >Try the demo</a>
 
                 <div class="w-full sm:max-w-sm">
                     <InstallTabs />
                 </div>
+            </div>
+
+            <!--
+                The backdrop never stops on its own, so it needs a way to stop it (WCAG 2.2 SC 2.2.2). It sits
+                at the end of the hero, after everything else in it, so it never gets in the way of the copy.
+                With reduced motion asked for, the board starts paused and this reads "Play".
+            -->
+            <div class="mt-10 flex sm:justify-end">
+                <button type="button" class="control-button text-xs" @click="backdrop?.toggle()">
+                    {{ backdrop?.running ? 'Pause background animation' : 'Play background animation' }}
+                </button>
             </div>
         </div>
     </section>

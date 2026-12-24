@@ -35,6 +35,15 @@ const percentage = computed(() => {
     return Math.round((width.value / maxWidth.value) * 100);
 });
 
+/** The narrowest the panel can go, as a share of the track, so the separator reports a range it can reach. */
+const minPercentage = computed(() => {
+    if (!maxWidth.value) return 0;
+    return Math.min(100, Math.round((props.minWidth / maxWidth.value) * 100));
+});
+
+/** Read out in place of the bare number: "480 pixels, 72% of the available width". */
+const valueText = computed(() => `${Math.round(width.value)} pixels, ${percentage.value}% of the available width`);
+
 function clamp (value: number): number {
     const upper = Math.max(maxWidth.value, props.minWidth);
     return Math.min(Math.max(value, props.minWidth), upper);
@@ -140,8 +149,9 @@ onBeforeUnmount(() => {
                 tabindex="0"
                 :aria-label="props.label"
                 :aria-valuenow="percentage"
-                aria-valuemin="0"
+                :aria-valuemin="minPercentage"
                 aria-valuemax="100"
+                :aria-valuetext="valueText"
                 class="group absolute inset-y-0 right-0 flex w-8 cursor-ew-resize touch-none select-none items-center justify-center rounded-r-2xl sm:w-10"
                 @pointerdown="onPointerDown"
                 @pointermove="onPointerMove"
@@ -170,6 +180,7 @@ onBeforeUnmount(() => {
                 :max="Math.max(maxWidth, props.minWidth)"
                 :value="width"
                 :aria-label="props.label"
+                :aria-valuetext="valueText"
                 @input="onSliderInput"
             />
             <button

@@ -21,16 +21,17 @@ const links = [
                 </p>
             </div>
 
-            <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
+            <!-- The page has a second nav (the contents rail), so each one needs its own name. -->
+            <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted" aria-label="Project links">
                 <a
                     v-for="link in links"
                     :key="link.label"
                     class="transition-colors duration-150"
-                    :class="link.brand ? 'text-brand-500 hover:text-brand-400' : 'hover:text-ink'"
+                    :class="link.brand ? 'text-brand-text hover:text-ink' : 'hover:text-ink'"
                     :href="link.href"
                     target="_blank"
                     rel="noreferrer"
-                >{{ link.label }}</a>
+                >{{ link.label }}<span class="sr-only"> (opens in a new tab)</span></a>
             </nav>
         </div>
     </footer>

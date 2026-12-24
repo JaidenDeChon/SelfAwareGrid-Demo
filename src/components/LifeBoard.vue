@@ -30,12 +30,12 @@ const props = withDefaults(defineProps<{
 const container = useTemplateRef<HTMLElement>('container');
 const gridElement = useTemplateRef<HTMLElement>('gridElement');
 
-const { cellCount, columnCount, rowCount, population, generation, reseed } = useGameOfLife(
+const { cellCount, columnCount, rowCount, population, generation, running, play, pause, toggle, reseed } = useGameOfLife(
     { container, gridElement },
     props
 );
 
-defineExpose({ reseed, columnCount, rowCount, population, generation });
+defineExpose({ reseed, columnCount, rowCount, population, generation, running, play, pause, toggle });
 </script>
 
 <template>

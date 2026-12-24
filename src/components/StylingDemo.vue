@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useTemplateRef, watch } from 'vue';
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import ResizablePanel from './ResizablePanel.vue';
 import CodeBlock from './CodeBlock.vue';
 import StatChip from './StatChip.vue';
@@ -51,6 +51,30 @@ const booleans = computed(() => {
     ];
 });
 
+/*
+ * Pressing a cell updates the inspector below the grid, out of the reader's way. A screen reader user hears the
+ * button become pressed but not what the inspector now says, so the key facts are read out once per press
+ * through a polite live region (WCAG 2.2 SC 4.1.3). Only on a press: a resize changes the readout continuously,
+ * and announcing every step of a drag would drown everything else out.
+ */
+const announcement = ref('');
+
+function inspect (index: number): void {
+    selectedIndex.value = selectedIndex.value === index ? null : index;
+
+    void nextTick(() => {
+        const current = selection.value;
+        if (!current) {
+            announcement.value = 'No cell selected';
+            return;
+        }
+
+        const edges = booleans.value.filter((item) => item.value).map((item) => item.name);
+        announcement.value = `Cell ${current.index}: row ${current.row}, column ${current.column}` +
+            (edges.length ? `, ${edges.join(', ')}` : '');
+    });
+}
+
 const snippet = `import SelfAwareGrid from 'self-aware-grid';
 
 const grid = new SelfAwareGrid(document.querySelector('#gallery'));
@@ -66,7 +90,7 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
 <template>
     <section id="styling" class="scroll-mt-20 py-14 sm:py-20">
 
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-500">03 &mdash; Classnames</p>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-text">03 &mdash; Classnames</p>
         <h3 class="mt-3 font-display text-2xl font-extralight tracking-tight sm:text-3xl">Style rows and columns easily</h3>
         <!-- The package author's own description of the problem, kept word for word. -->
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
@@ -115,11 +139,13 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
                         class="cell"
                         :aria-pressed="selectedIndex === index - 1"
                         :aria-label="`Inspect cell ${index - 1}`"
-                        @click="selectedIndex = selectedIndex === index - 1 ? null : index - 1"
+                        @click="inspect(index - 1)"
                     >{{ index - 1 }}</button>
                 </div>
             </ResizablePanel>
         </div>
+
+        <p class="sr-only" aria-live="polite">{{ announcement }}</p>
 
         <!-- Inspector -->
         <div class="mt-5 rounded-2xl border border-line bg-panel p-4 sm:p-5">
@@ -130,7 +156,7 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
             <div v-else class="flex flex-col gap-4">
                 <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                     <span class="font-mono text-sm text-ink-muted">cell</span>
-                    <span class="font-mono text-2xl font-semibold text-brand-500">{{ selection.index }}</span>
+                    <span class="font-mono text-2xl font-semibold text-brand-text">{{ selection.index }}</span>
                     <span class="font-mono text-sm text-ink-muted">
                         isNthRow &rarr; <span class="text-ink">{{ selection.row }}</span>
                         &nbsp;&middot;&nbsp;
@@ -148,7 +174,7 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
                             : 'border-line bg-raised text-ink-muted'"
                     >
                         <span class="block truncate">{{ item.name }}</span>
-                        <span class="font-semibold" :class="item.value ? 'text-brand-500' : ''">{{ item.value }}</span>
+                        <span class="font-semibold" :class="item.value ? 'text-brand-text' : ''">{{ item.value }}</span>
                     </div>
                 </div>
             </div>
@@ -212,19 +238,19 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
 .cell.self-aware-grid__child--is-left-column {
     border-color: transparent;
     background: var(--color-brand-500);
-    color: #ffffff;
+    color: var(--ink-on-brand);
 }
 
 .cell.self-aware-grid__child--is-bottom-row,
 .cell.self-aware-grid__child--is-right-column {
     border-color: transparent;
     background: var(--color-accent-500);
-    color: hsl(222 47% 11%);
+    color: var(--ink-on-fill);
 }
 
 .cell.self-aware-grid__child--is-top-row.self-aware-grid__child--is-left-column {
     background: var(--color-brand-500);
-    color: #ffffff;
+    color: var(--ink-on-brand);
 }
 
 /*
@@ -236,12 +262,12 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
 .cell.self-aware-grid__child--is-top-row.self-aware-grid__child--is-right-column,
 .cell.self-aware-grid__child--is-bottom-row.self-aware-grid__child--is-left-column {
     background: linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500));
-    color: #ffffff;
+    color: var(--ink-on-brand);
 }
 
 .cell.self-aware-grid__child--is-bottom-row.self-aware-grid__child--is-right-column {
     background: var(--color-accent-500);
-    color: hsl(222 47% 11%);
+    color: var(--ink-on-fill);
 }
 
 @media (prefers-reduced-motion: reduce) {

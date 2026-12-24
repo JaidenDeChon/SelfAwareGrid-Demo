@@ -8,8 +8,15 @@ import SiteFooter from './components/SiteFooter.vue';
 </script>
 
 <template>
+    <!--
+        First thing in the tab order, so a keyboard user can jump past the header and land on the content.
+        Hidden until it is focused. See docs/development/accessibility.md, "Page structure".
+    -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
     <SiteHeader />
-    <main>
+    <!-- tabindex="-1" lets the skip link move focus here, not only scroll; it never joins the tab order. -->
+    <main id="main" tabindex="-1">
         <HeroSection />
 
         <!--

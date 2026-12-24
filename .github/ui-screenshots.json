@@ -1,0 +1,38 @@
+{
+  "before_url": "https://jaidendechon.github.io/SelfAwareGrid-Demo",
+  "after_url": "https://jaidendechon.github.io/SelfAwareGrid-Demo/pr-preview/pr-{pr}",
+  "wait_for": ["preview"],
+  "viewports": [
+    { "name": "desktop", "width": 1280, "height": 800 },
+    { "name": "phone", "width": 390, "height": 844, "mobile": true }
+  ],
+  "themes": [
+    { "name": "dark", "color_scheme": "dark", "local_storage": { "sag-demo-theme": "dark" } },
+    { "name": "light", "color_scheme": "light", "local_storage": { "sag-demo-theme": "light" } }
+  ],
+  "wait_ms": 1000,
+  "routes": [
+    { "name": "Header", "path": "/", "selector": "header" },
+    { "name": "Hero", "path": "/", "selector": "#top" },
+    { "name": "Examples", "path": "/", "selector": "#examples" },
+    { "name": "Navigation demo", "path": "/", "selector": "#navigation" },
+    { "name": "Styling demo", "path": "/", "selector": "#styling" },
+    { "name": "Game of Life demo", "path": "/", "selector": "#life" },
+    { "name": "Docs", "path": "/", "selector": "#docs" },
+    { "name": "Skip link focused", "path": "/", "viewports": ["desktop"], "full_page": false, "actions": [{ "press": "Tab" }] },
+    {
+      "name": "Styling demo, cell inspected", "path": "/", "selector": "#styling",
+      "actions": [{ "scroll_to": "#styling button[aria-pressed]" }, { "click": "#styling button[aria-pressed]" }]
+    },
+    { "name": "Footer", "path": "/", "selector": "footer" },
+    { "name": "Header link, hovered", "path": "/", "viewports": ["desktop"], "selector": "header", "actions": [{ "hover": "header a:has-text(\"GitHub\")" }] },
+    { "name": "Try the demo, hovered", "path": "/", "viewports": ["desktop"], "selector": "#top div:has(> a[href=\"#examples\"])", "actions": [{ "hover": "#top a:has-text(\"Try the demo\")" }] },
+    { "name": "Navigation cell, hovered", "path": "/", "viewports": ["desktop"], "selector": "#navigation div:has(> [aria-label=\"Cell 0\"])", "actions": [{ "hover": "[aria-label=\"Cell 9\"]" }] },
+    { "name": "Resize handle, hovered", "path": "/", "viewports": ["desktop"], "selector": "#navigation div:has(> [role=\"separator\"])", "actions": [{ "hover": "#navigation [role=\"separator\"]" }] },
+    { "name": "Arrow pad, hovered", "path": "/", "viewports": ["desktop"], "selector": "[aria-label=\"Move the selection\"]", "actions": [{ "hover": "[aria-label=\"Move up\"]" }] },
+    { "name": "Styling cell, hovered", "path": "/", "viewports": ["desktop"], "selector": "#styling div:has(> [aria-label=\"Inspect cell 0\"])", "actions": [{ "hover": "[aria-label=\"Inspect cell 10\"]" }] },
+    { "name": "Game of Life buttons, hovered", "path": "/", "viewports": ["desktop"], "selector": "#life .flex-wrap:has(button)", "actions": [{ "hover": "#life button:has-text(\"Start over\")" }] },
+    { "name": "Install command, hovered", "path": "/", "viewports": ["desktop"], "selector": "#docs div:has(> [aria-label=\"Package manager\"])", "actions": [{ "hover": "#docs [aria-label=\"Copy: npm install self-aware-grid\"]" }] },
+    { "name": "Footer link, hovered", "path": "/", "viewports": ["desktop"], "selector": "footer", "actions": [{ "hover": "footer a:has-text(\"Jaiden DeChon\")" }] }
+  ]
+}
