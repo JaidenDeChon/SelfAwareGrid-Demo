@@ -55,5 +55,14 @@ function contentSecurityPolicy (): Plugin {
 
 export default defineConfig({
     base,
+    resolve: {
+        alias: [
+            // self-aware-grid's dist/ is CommonJS only, and from an ES module package Vite 8 (like Node) imports that as
+            // the whole `module.exports` object instead of the class. The package also ships its TypeScript source,
+            // which is a real ES module, so the demo is bundled from that. Only the bare import is redirected; the
+            // README import in src/docs.ts is not. Remove this once the package publishes an ES module build.
+            { find: /^self-aware-grid$/, replacement: 'self-aware-grid/src/index.ts' }
+        ]
+    },
     plugins: [vue(), tailwindcss(), contentSecurityPolicy()]
 });
