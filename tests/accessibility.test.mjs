@@ -56,7 +56,8 @@ test('Page structure: a skip link leads to <main>, and there is exactly one <mai
 });
 
 test('Page structure: the page has one h1', () => {
-    const h1s = vueFiles.flatMap((path) => (template(path).match(/<h1[\s>]/g) ?? []).map(() => where(path)));
+    // Headings are written either as plain tags or through AppHeading's `level` prop (docs/design/design-system.md).
+    const h1s = vueFiles.flatMap((path) => (template(path).match(/<h1[\s>]|<AppHeading\b[^>]*:level="1"/g) ?? []).map(() => where(path)));
     assert.deepEqual(h1s, ['src/components/HeroSection.vue']);
 });
 
@@ -224,9 +225,11 @@ test('Colour: components take text colours from the colour roles, not raw values
         const source = read(path);
         assert.doesNotMatch(source, /color:\s*#fff(fff)?\b/i, `${where(path)} hard-codes white text; use --ink-on-brand`);
 
-        // Brand-blue text below large-text size goes through --brand-text. The h1's "Aware" is display-size.
-        const brandText = [...source.matchAll(/text-brand-500/g)].length;
+        // Brand-blue text below large-text size goes through --brand-text. The h1's "Aware" is display-size, so it
+        // takes `primary` (brand-500 in both themes), whose 3:1 is checked in contrast.test.mjs.
+        assert.doesNotMatch(source, /text-brand-500/, `${where(path)} uses text-brand-500; use text-brand-text`);
+        const primaryText = [...source.matchAll(/text-primary\b/g)].length;
         const allowed = path === 'src/components/HeroSection.vue' ? 1 : 0;
-        assert.equal(brandText, allowed, `${where(path)} uses text-brand-500; use text-brand-text`);
+        assert.equal(primaryText, allowed, `${where(path)} uses text-primary for text; use text-brand-text`);
     }
 });

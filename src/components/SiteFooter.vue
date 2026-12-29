@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import LogoMark from './LogoMark.vue';
+import { packageLinks, type SiteLink } from '../links';
 
-const links = [
-    { label: 'GitHub', href: 'https://github.com/JaidenDeChon/SelfAwareGrid' },
-    { label: 'npm', href: 'https://www.npmjs.com/package/self-aware-grid' },
+const links: SiteLink[] = [
+    ...packageLinks,
     { label: 'Demo source', href: 'https://github.com/JaidenDeChon/SelfAwareGrid-Demo' },
     { label: 'jaiden.dev', href: 'https://jaiden.dev', brand: true }
 ];
@@ -17,7 +17,7 @@ const links = [
                 <LogoMark class="h-7 w-7 rounded-md" />
                 <p class="text-sm text-ink-muted">
                     SelfAwareGrid &mdash; built by
-                    <a class="text-ink underline decoration-brand-500 underline-offset-4" href="https://jaiden.dev">Jaiden DeChon</a>
+                    <a class="text-ink underline decoration-primary underline-offset-4" href="https://jaiden.dev">Jaiden DeChon</a>
                 </p>
             </div>
 
@@ -26,7 +26,7 @@ const links = [
                 <a
                     v-for="link in links"
                     :key="link.label"
-                    class="transition-colors duration-150"
+                    class="transition-colors duration-fade"
                     :class="link.brand ? 'text-brand-text hover:text-ink' : 'hover:text-ink'"
                     :href="link.href"
                     target="_blank"
