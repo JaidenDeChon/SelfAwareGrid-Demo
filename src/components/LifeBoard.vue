@@ -90,7 +90,7 @@ defineExpose({ reseed, columnCount, rowCount, population, generation, running, p
     width: var(--life-cell);
     height: var(--life-cell);
 
-    background-color: rgb(var(--life-alive-rgb) / var(--life-alive-alpha));
+    background-color: color-mix(in srgb, var(--primary) calc(var(--life-alive-alpha) * 100%), transparent);
     opacity: 0;
 
     transition: opacity var(--life-fade) ease-out;

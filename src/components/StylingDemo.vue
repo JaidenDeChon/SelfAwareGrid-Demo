@@ -3,6 +3,10 @@ import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 import ResizablePanel from './ResizablePanel.vue';
 import CodeBlock from './CodeBlock.vue';
 import StatChip from './StatChip.vue';
+import AppHeading from './AppHeading.vue';
+import DemoIntro from './DemoIntro.vue';
+import LeadText from './LeadText.vue';
+import CellCountControls from './CellCountControls.vue';
 import { useSelfAwareGrid } from '../composables/useSelfAwareGrid';
 import { initialCellCount } from '../cellCount';
 
@@ -90,15 +94,15 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
 <template>
     <section id="styling" class="scroll-mt-20 py-14 sm:py-20">
 
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-text">03 &mdash; Classnames</p>
-        <h3 class="mt-3 font-display text-2xl font-extralight tracking-tight sm:text-3xl">Style rows and columns easily</h3>
-        <!-- The package author's own description of the problem, kept word for word. -->
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            Using CSS, there&rsquo;s no way to style specific columns or rows of a responsive grid. If you know
-            exactly which column or row you&rsquo;d like to target, then you can do so, but if your grid is a
-            responsive one, you&rsquo;re out of luck. SelfAwareGrid helps by allowing you to target and style any
-            specific row or column in a grid with dynamically-placed children.
-        </p>
+        <DemoIntro number="03" eyebrow="Classnames" title="Style rows and columns easily">
+            <!-- The package author's own description of the problem, kept word for word. -->
+            <LeadText>
+                Using CSS, there&rsquo;s no way to style specific columns or rows of a responsive grid. If you know
+                exactly which column or row you&rsquo;d like to target, then you can do so, but if your grid is a
+                responsive one, you&rsquo;re out of luck. SelfAwareGrid helps by allowing you to target and style any
+                specific row or column in a grid with dynamically-placed children.
+            </LeadText>
+        </DemoIntro>
 
         <div class="mt-8 flex flex-wrap gap-2 sm:gap-3">
             <StatChip label="Column count" :value="columnCount" />
@@ -106,37 +110,20 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
             <StatChip label="Cell count" :value="cellCount" />
         </div>
 
-        <!--
-            Above the grid, not below it. Each added row pushes everything under the grid down by a row, so a
-            second tap at the same spot used to land on the width slider instead and snap the panel to its minimum.
-        -->
-        <div class="mt-4 flex flex-wrap items-center gap-3">
-            <button
-                type="button"
-                class="control-button"
-                :disabled="cellCount >= 72"
-                @click="cellCount = Math.min(72, cellCount + 1)"
-            >Add one</button>
-            <button
-                type="button"
-                class="control-button"
-                :disabled="cellCount <= 4"
-                @click="cellCount = Math.max(4, cellCount - 1)"
-            >Remove one</button>
-
+        <CellCountControls v-model="cellCount">
             <p class="basis-full font-mono text-xs text-ink-muted sm:basis-auto">Tap a cell to inspect it</p>
-        </div>
+        </CellCountControls>
 
-        <h4 class="mt-8 font-display text-lg font-extralight tracking-tight">Resize me!</h4>
+        <AppHeading :level="4" variant="minor" class="mt-8">Resize me!</AppHeading>
 
         <div class="mt-3">
             <ResizablePanel label="Resize the styling demo grid" :initial-fraction="0.72">
-                <div ref="gridElement" class="sag-grid">
+                <div ref="gridElement" class="demo-grid">
                     <button
                         v-for="index in cellCount"
                         :key="index"
                         type="button"
-                        class="cell"
+                        class="demo-cell"
                         :aria-pressed="selectedIndex === index - 1"
                         :aria-label="`Inspect cell ${index - 1}`"
                         @click="inspect(index - 1)"
@@ -148,7 +135,7 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
         <p class="sr-only" aria-live="polite">{{ announcement }}</p>
 
         <!-- Inspector -->
-        <div class="mt-5 rounded-2xl border border-line bg-panel p-4 sm:p-5">
+        <div class="mt-5 rounded-panel border border-line bg-panel p-4 sm:p-5">
             <p v-if="!selection" class="font-mono text-sm text-ink-muted">
                 No cell selected. Tap one above to read its position straight off the API.
             </p>
@@ -168,9 +155,9 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
                     <div
                         v-for="item in booleans"
                         :key="item.name"
-                        class="rounded-lg border px-3 py-2 font-mono text-xs transition-colors duration-150"
+                        class="rounded-control border px-3 py-2 font-mono text-xs transition-colors duration-fade"
                         :class="item.value
-                            ? 'border-brand-500/60 bg-brand-500/10 text-ink'
+                            ? 'border-primary/60 bg-primary/10 text-ink'
                             : 'border-line bg-raised text-ink-muted'"
                     >
                         <span class="block truncate">{{ item.name }}</span>
@@ -188,68 +175,40 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
 </template>
 
 <style scoped>
-.sag-grid {
-    --cell: 56px;
-
-    display: grid;
-    grid-template-columns: repeat(auto-fill, var(--cell));
-    column-gap: 12px;
-    row-gap: 12px;
-}
-
-.cell {
-    width: var(--cell);
-    height: var(--cell);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background-color: var(--raised);
-
-    color: var(--ink-muted);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-
-    cursor: pointer;
-    transition: transform 150ms ease, box-shadow 150ms ease;
-}
-
-.cell:hover {
-    transform: translateY(-1px);
-}
+/*
+ * The grid and cell themselves, including their hover, are .demo-grid and .demo-cell in style.css, shared with the
+ * Navigation demo.
+ */
 
 /*
  * Keyed off `aria-pressed` rather than a bound class. SelfAwareGrid writes its classnames straight onto these
  * elements, and a `:class` binding makes Vue reassign the whole `className` whenever it changes — which wiped
  * the library's classnames each time a cell was selected or deselected.
  */
-.cell[aria-pressed='true'] {
-    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--color-brand-500);
+.demo-cell[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
 }
 
 /*
  * Everything below is driven purely by the classnames SelfAwareGrid assigns. Nothing here knows how many
  * columns the grid has — the same rules hold at every width.
  */
-.cell.self-aware-grid__child--is-top-row,
-.cell.self-aware-grid__child--is-left-column {
+.demo-cell.self-aware-grid__child--is-top-row,
+.demo-cell.self-aware-grid__child--is-left-column {
     border-color: transparent;
-    background: var(--color-brand-500);
+    background: var(--primary);
     color: var(--ink-on-brand);
 }
 
-.cell.self-aware-grid__child--is-bottom-row,
-.cell.self-aware-grid__child--is-right-column {
+.demo-cell.self-aware-grid__child--is-bottom-row,
+.demo-cell.self-aware-grid__child--is-right-column {
     border-color: transparent;
-    background: var(--color-accent-500);
+    background: var(--accent);
     color: var(--ink-on-fill);
 }
 
-.cell.self-aware-grid__child--is-top-row.self-aware-grid__child--is-left-column {
-    background: var(--color-brand-500);
+.demo-cell.self-aware-grid__child--is-top-row.self-aware-grid__child--is-left-column {
+    background: var(--primary);
     color: var(--ink-on-brand);
 }
 
@@ -259,24 +218,15 @@ const cssSnippet = `/* Every child is tagged with where it currently sits. */
  * yellow to the yellow right column below it, and bottom-left hands blue up to the blue left column and
  * yellow across to the yellow bottom row.
  */
-.cell.self-aware-grid__child--is-top-row.self-aware-grid__child--is-right-column,
-.cell.self-aware-grid__child--is-bottom-row.self-aware-grid__child--is-left-column {
-    background: linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500));
+.demo-cell.self-aware-grid__child--is-top-row.self-aware-grid__child--is-right-column,
+.demo-cell.self-aware-grid__child--is-bottom-row.self-aware-grid__child--is-left-column {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
     color: var(--ink-on-brand);
 }
 
-.cell.self-aware-grid__child--is-bottom-row.self-aware-grid__child--is-right-column {
-    background: var(--color-accent-500);
+.demo-cell.self-aware-grid__child--is-bottom-row.self-aware-grid__child--is-right-column {
+    background: var(--accent);
     color: var(--ink-on-fill);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .cell {
-        transition: none;
-    }
-
-    .cell:hover {
-        transform: none;
-    }
-}
 </style>
