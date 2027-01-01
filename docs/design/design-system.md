@@ -6,7 +6,7 @@ audits judge changes against this file. The audit that produced it is in
 
 ## 1. Summary and sources
 
-- **Stack:** Vite 7, Vue 3.5, TypeScript 5.8, Tailwind CSS 4 (lockfile: 4.3.3) through `@tailwindcss/vite`. No
+- **Stack:** Vite 7, Vue 3.5, TypeScript 6.0, Tailwind CSS 4 (lockfile: 4.3.3) through `@tailwindcss/vite`. No
   component library: the system is the token layer in `src/style.css`, a few shared classes there, and the Vue
   components in `src/components/`.
 - **Read from:** this repository at `main` `ca783a7` (2026-09-30), and the live site
