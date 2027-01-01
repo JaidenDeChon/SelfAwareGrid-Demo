@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "highlight.js": "^11.13.0",
-    "marked": "^18.4.2",
+    "marked": "^18.4.4",
     "self-aware-grid": "^1.0.8",
     "vue": "^3.5.48"
   },
