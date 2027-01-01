@@ -59,7 +59,7 @@ jobs:
       UI_SHOTS_EMAIL: ${{ secrets.UI_SHOTS_EMAIL }}
       UI_SHOTS_PASSWORD: ${{ secrets.UI_SHOTS_PASSWORD }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha || format('refs/pull/{0}/head', inputs.pr) }}
           fetch-depth: 0
